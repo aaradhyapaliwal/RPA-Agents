@@ -101,13 +101,13 @@ Expense reports are submitted manually, often with missing receipts or incorrect
 
 **File structure:**
 
-Expense Approval Bot/
+```Expense Approval Bot/
 │   Expense Approval Bot.uipx      (UIPath project file)
 │   SolutionStorage.json           (metadata file)
 ├─ resources/
 ├─ userProfile/
 └─ … (additional sub-folders for each workflow component)
-
+```
 **Why it stands out:**
 A compact, high-impact bot deployable across departments, reducing manual processing time by **over 70%**.
 
