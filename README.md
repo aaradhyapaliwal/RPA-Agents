@@ -30,19 +30,22 @@ Manual patient intake, insurance verification, appointment scheduling, and follo
 
 **File structure (as shown in UiPath Studio):**
 
-\Patient Assistance Solution\
-\Doctor Approval App\
-\Email Generation Agent\
-\Maestro BPMN\
-\Query Assistance Agent\
-\Reject Email Generation Agent\
-\resources\
-\Send Email\
-\Send Email 2\
-\Severity Analysis Agent\
-\userProfile\
-\Patient Assistance Solution.uipx (2 KB)\
-\SolutionStorage (JSON Source File) (2 KB)
+```Patient Assistance Solution/
+│   Patient Assistance Solution.uipx   (2 KB UIPath project file)
+│   SolutionStorage.json               (2 KB JSON metadata)
+│
+├─ Doctor Approval App/
+├─ Email Generation Agent/
+├─ Maestro BPMN/
+├─ Query Assistance Agent/
+├─ Reject Email Generation Agent/
+├─ resources/
+├─ Send Email/
+├─ Send Email 2/
+├─ Severity Analysis Agent/
+├─ userProfile/
+└─ … (additional sub‑folders for each workflow component)
+```
 
 **Why it stands out:**
 Combines UI-level interaction (UiPath Apps) with AI-driven decision making to deliver a fully automated patient journey from registration to discharge.
@@ -63,19 +66,22 @@ Loan applications arrive through multiple channels and require document verifica
 
 **File structure (as shown in UiPath Studio):**
 
-\Loan Application Assessment & Approval Agent\
-\Application Analysis Agent\
-\Email Generation Agent\
-\Loan Approval Action App\
-\Maestro BPMN\
-\Rejection Email Agent\
-\resources\
-\Risk Assessment Agent\
-\Send Email\
-\Send Reject Email\
-\userProfile\
-\Loan Application Assessment & Approval Agent.uipx (2 KB)\
-\SolutionStorage (JSON Source File) (2 KB)
+```Loan Application Assessment & Approval Agent/
+│   Loan Application Assessment & Approval Agent.uipx   (2 KB UIPath project file)
+│   SolutionStorage.json                               (2 KB JSON metadata)
+│
+├─ Application Analysis Agent/
+├─ Email Generation Agent/
+├─ Loan Approval Action App/
+├─ Maestro BPMN/
+├─ Rejection Email Agent/
+├─ resources/
+├─ Risk Assessment Agent/
+├─ Send Email/
+├─ Send Reject Email/
+├─ userProfile/
+└─ … (additional sub‑folders for each workflow component)```
+```
 
 **Why it stands out:**
 Spans **8 separate projects** within a single solution, demonstrating modular design, reusable components, and a Maestro workflow that ties together RPA bots, AI agents, and human-in-the-loop approval steps.
