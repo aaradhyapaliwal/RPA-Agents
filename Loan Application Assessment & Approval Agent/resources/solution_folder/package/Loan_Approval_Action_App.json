@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Loan Approval Action App",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "b65f9f66-f69c-4ab2-8f86-36dd585bec41",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Loan Approval Action App",
+      "description": null
+    },
+    "locks": [],
+    "key": "bcf8bf81-354b-4df1-8283-be8522680b1d"
+  }
+}

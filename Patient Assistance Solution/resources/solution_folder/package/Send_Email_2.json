@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Send Email 2",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "f25be9a6-ca4c-4e44-8b43-a9671f054080",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Send Email 2",
+      "description": null
+    },
+    "locks": [],
+    "key": "d1d7c4dd-db38-4a39-8bcd-c6155522399d"
+  }
+}

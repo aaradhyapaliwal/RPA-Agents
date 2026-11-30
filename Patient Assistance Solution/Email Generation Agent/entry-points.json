@@ -1,0 +1,66 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "7d8e168c-4132-4108-9dfb-5421ee147ab2",
+      "input": {
+        "type": "object",
+        "required": [
+          "Name",
+          "Age",
+          "Gender",
+          "Symptoms",
+          "Symptoms_Duration",
+          "Severity",
+          "Action"
+        ],
+        "properties": {
+          "Name": {
+            "type": "string",
+            "description": "Patient name. Preserve the supplied value exactly; do not infer, normalize, or replace it."
+          },
+          "Age": {
+            "type": "integer",
+            "description": "Patient age as supplied. Preserve the original text and units exactly; do not calculate or reformat it."
+          },
+          "Gender": {
+            "type": "string",
+            "description": "Patient gender as supplied. Preserve the supplied value exactly and do not make assumptions."
+          },
+          "Symptoms": {
+            "type": "string",
+            "description": "Patient-reported symptoms. Copy the supplied text exactly; do not diagnose, interpret, or add symptoms."
+          },
+          "Symptoms_Duration": {
+            "type": "string",
+            "description": "Patient-reported symptoms duration. Preserve the supplied wording, units, and formatting exactly."
+          },
+          "Severity": {
+            "type": "string",
+            "description": "Severity as supplied. Copy the supplied value exactly without reclassification or interpretation."
+          },
+          "Action": {
+            "type": "string",
+            "description": "Recommended Action as supplied. Copy it exactly, without changing, summarizing, or adding to it."
+          }
+        },
+        "title": "Inputs"
+      },
+      "output": {
+        "type": "object",
+        "required": [
+          "Email_Body"
+        ],
+        "properties": {
+          "Email_Body": {
+            "type": "string",
+            "description": "One plain-text email body containing the seven supplied patient details on separate labeled lines, the Recommended Action exactly as supplied, and exactly the closing lines 'Best regards,' and 'Patient Assistance System.'."
+          }
+        }
+      }
+    }
+  ]
+}

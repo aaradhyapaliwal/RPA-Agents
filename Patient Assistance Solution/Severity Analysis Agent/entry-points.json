@@ -1,0 +1,42 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "0a7a2d4d-55db-4fc9-a267-fe01cc47c5a8",
+      "input": {
+        "type": "object",
+        "properties": {
+          "Gender": {
+            "type": "string"
+          },
+          "Symptoms": {
+            "type": "string"
+          },
+          "Symptoms_Duration": {
+            "type": "string"
+          }
+        },
+        "title": "Inputs"
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "Severity": {
+            "type": "string"
+          },
+          "Action": {
+            "type": "string"
+          }
+        },
+        "title": "Outputs",
+        "required": [
+          "Severity",
+          "Action"
+        ]
+      }
+    }
+  ]
+}

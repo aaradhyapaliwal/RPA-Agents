@@ -1,0 +1,39 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "bc1f7b87-e2ce-4930-899b-b2254ffdbdd7",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "evaluatorRefs": [
+    "9bfee0bb-4871-4c86-aa0d-1b48b46675d4"
+  ],
+  "evaluations": [
+    {
+      "id": "c5f6aa61-cba4-4c64-a4c6-7e5d0705354d",
+      "name": "Debug Run 9/24/2026, 11:16:51 PM",
+      "inputs": {
+        "Gender": "Female",
+        "Symptoms": "Sudden severe chest pressure spreading to the left arm, shortness of breath, sweating, and nausea",
+        "Symptoms_Duration": "Started 45 minutes ago"
+      },
+      "expectedOutput": {
+        "Severity": "Critical",
+        "Action": "Emergency medical attention is required."
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "bc1f7b87-e2ce-4930-899b-b2254ffdbdd7",
+      "createdAt": "2026-09-24T17:46:51.461Z",
+      "updatedAt": "2026-09-24T17:46:51.461Z",
+      "source": "firstSuccessfulRun"
+    }
+  ],
+  "modelSettings": [],
+  "createdAt": "2026-09-24T16:39:42.946Z",
+  "updatedAt": "2026-09-24T17:46:51.461Z",
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false
+}

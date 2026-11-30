@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Send Reject Email",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "f15f5574-a88e-40f4-9777-fd0bd0f64ac4",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Send Reject Email",
+      "description": null
+    },
+    "locks": [],
+    "key": "ae104bcd-dceb-4e0d-bcb6-5b8f3e2f69e3"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$resourceType": "context",
+  "id": "ae9b079f-0525-4aa9-8156-73dda999cd4f",
+  "referenceKey": "d4612293-2aba-49bd-8827-08df1fbab559",
+  "name": "Loan Risk Criteria Index",
+  "description": "Searchable index of the loan risk criteria Excel file, used by the Risk Assessment Agent to determine risk level and recommended action",
+  "contextType": "index",
+  "folderPath": "solution_folder",
+  "indexName": "Loan Risk Criteria Index",
+  "settings": {
+    "query": {
+      "description": "loan risk criteria credit score employment loan to income multiple overall risk level recommended action",
+      "variant": "dynamic"
+    },
+    "threshold": 0,
+    "resultCount": 3,
+    "retrievalMode": "semantic",
+    "folderPathPrefix": {
+      "variant": "static"
+    },
+    "fileExtension": {
+      "value": "All"
+    }
+  }
+}

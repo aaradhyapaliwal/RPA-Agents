@@ -1,0 +1,62 @@
+{
+  "docVersion": "1.0.0",
+  "tenants": [
+    {
+      "tenantKey": "2d51f728-e4c8-42ee-883d-06b2300f1d9c",
+      "resources": [
+        {
+          "solutionResourceKey": "2847620a-1a64-437b-a9ea-08df14ea096b",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "2847620a-1a64-437b-a9ea-08df14ea096b",
+            "resourceName": "Severity Level",
+            "folderKey": "3801aa3d-37f5-4e0f-95f5-8326428e5840",
+            "folderFullyQualifiedName": "Patient System",
+            "folderPath": "3801aa3d-37f5-4e0f-95f5-8326428e5840",
+            "type": "Reference",
+            "kind": "index"
+          }
+        },
+        {
+          "solutionResourceKey": "44e8551a-7f5a-46a6-a13f-d02d3ac4d225",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "44e8551a-7f5a-46a6-a13f-d02d3ac4d225",
+            "resourceName": "Patient Sys",
+            "folderKey": "3801aa3d-37f5-4e0f-95f5-8326428e5840",
+            "folderFullyQualifiedName": "Patient System",
+            "folderPath": "3801aa3d-37f5-4e0f-95f5-8326428e5840",
+            "type": "Reference",
+            "kind": "bucket"
+          }
+        },
+        {
+          "solutionResourceKey": "4f72ba97-d9a3-4dac-acc0-1b22db8fc053",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "4f72ba97-d9a3-4dac-acc0-1b22db8fc053",
+            "resourceName": "gmail-20260925171355438",
+            "folderKey": "57a28d73-5a78-4be4-9296-c0ba8e305c7d",
+            "folderFullyQualifiedName": "2405250@kiit.ac.in\u0027s workspace",
+            "folderPath": "eb755b3a-32a4-4745-98c0-b763d4bd4ae2.57a28d73-5a78-4be4-9296-c0ba8e305c7d",
+            "type": "Reference",
+            "kind": "connection"
+          }
+        },
+        {
+          "solutionResourceKey": "d55f185a-ffd7-4d0e-8a59-37cb5611448d",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "d55f185a-ffd7-4d0e-8a59-37cb5611448d",
+            "resourceName": "2405250@kiit.ac.in",
+            "folderKey": "3801aa3d-37f5-4e0f-95f5-8326428e5840",
+            "folderFullyQualifiedName": "Patient System",
+            "folderPath": "3801aa3d-37f5-4e0f-95f5-8326428e5840",
+            "type": "Reference",
+            "kind": "connection"
+          }
+        }
+      ]
+    }
+  ]
+}

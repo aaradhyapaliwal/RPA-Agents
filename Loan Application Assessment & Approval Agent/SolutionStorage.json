@@ -1,0 +1,37 @@
+{
+  "SolutionId": "005106b2-d45a-4a06-9a35-08df2082add9",
+  "Projects": [
+    {
+      "ProjectId": "178a5891-fd19-4b75-8115-09f2726e68cc",
+      "ProjectRelativePath": "Loan Approval Action App/project.uiproj"
+    },
+    {
+      "ProjectId": "31064b1f-d6a0-43e2-a814-26ee711a9036",
+      "ProjectRelativePath": "Send Reject Email/project.uiproj"
+    },
+    {
+      "ProjectId": "a204e8ea-2f3d-4980-8886-2b8b6c8c68b2",
+      "ProjectRelativePath": "Maestro BPMN/project.uiproj"
+    },
+    {
+      "ProjectId": "1404cde9-a359-4a9a-b927-35b10a15936b",
+      "ProjectRelativePath": "Risk Assessment Agent/project.uiproj"
+    },
+    {
+      "ProjectId": "a4949d7d-b797-4992-8cdd-b8e7d2eac90d",
+      "ProjectRelativePath": "Application Analysis Agent/project.uiproj"
+    },
+    {
+      "ProjectId": "c542b09b-e111-4313-8079-d388001dc165",
+      "ProjectRelativePath": "Send Email/project.uiproj"
+    },
+    {
+      "ProjectId": "492bc381-444c-47fe-b881-e2ec67746c7d",
+      "ProjectRelativePath": "Email Generation Agent/project.uiproj"
+    },
+    {
+      "ProjectId": "21a8cfc5-063b-4a82-8ea8-ebacef919ffd",
+      "ProjectRelativePath": "Rejection Email Agent/project.uiproj"
+    }
+  ]
+}

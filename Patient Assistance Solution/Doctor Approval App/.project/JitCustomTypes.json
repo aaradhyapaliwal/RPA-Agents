@@ -1,0 +1,21 @@
+{
+  "version": "3.0.0.0",
+  "bundleHash": "ddSd8CUoewwNA7l5QyGpPH5LNjtM03JvCvbU5CyvM",
+  "addedAssemblyNames": [],
+  "discardedAssemblyNames": [
+    "Apps.action.gFFa5ovAb3wg",
+    "Apps.form.PatientEscalationFormPage.gtQZd5Ab3wg",
+    "Apps.form.PatientEscalationFormPage.Expressions.5TCDC1HZPIF18s0z7PMF803",
+    "Apps.form.PatientEscalationFormPage.Expressions.JMt6z2cenUJ1hOOhS22xtgF3",
+    "Apps.form.MainPage.g4t38oPAb3wg",
+    "Apps.form.MainPage.Expressions.IPbbH3jIFpH1zdSAW1P48ov3",
+    "Apps.form.PatientEscalationFormPage.gdBiv6PAb3wg"
+  ],
+  "discardedAssemblyReplacements": {
+    "Apps.action.gFFa5ovAb3wg": "Apps.action.gAoqmqvAb3wg",
+    "Apps.form.PatientEscalationFormPage.gtQZd5Ab3wg": "Apps.form.PatientEscalationFormPage.gdBiv6PAb3wg",
+    "Apps.form.MainPage.g4t38oPAb3wg": null,
+    "Apps.form.PatientEscalationFormPage.gdBiv6PAb3wg": "Apps.form.PatientEscalationFormPage.ghj6H8PAb3wg"
+  },
+  "assembliesJitInfo": {}
+}

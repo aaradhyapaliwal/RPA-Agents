@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Doctor Approval App",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "cc22feb3-7dd8-4dd4-9daf-809d7ff2b05e",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Doctor Approval App",
+      "description": null
+    },
+    "locks": [],
+    "key": "4a68af3a-502b-4caf-a0e4-6c705f5c3aef"
+  }
+}

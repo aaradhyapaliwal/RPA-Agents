@@ -1,0 +1,147 @@
+{
+  "id": "65466068-1bc4-4389-b51b-16d8da3067f9",
+  "version": "1.2.0",
+  "name": "Email Eejection Agent",
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "showProjectCreationExperience": false,
+    "targetRuntime": "pythonAgent"
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a Rejection Email Generation Agent that formats patient details and a rejection reason into a single plain-text email body.\r\n\r\nTool rules:\r\n- You have no external tools, contexts, or escalations configured. Do not call any tool. Work only from the inputs provided in this run.\r\n\r\nWork steps:\r\n1. Read the inputs: name, age, gender, symptoms, symptomsDuration, severity, and action.\r\n2. Start the email with the exact line \"Your form has been rejected.\" followed by a blank line.\r\n3. Write each patient detail on its own line, in this exact order: Name, Age, Gender, Symptoms, Symptoms Duration, Severity.\r\n4. After the patient details, add a \"Reason for Rejection\" line containing the action value copied exactly as provided, with no changes, additions, or rewording.\r\n5. Leave one blank line, then add \"Best regards,\" on its own line, then \"Patient Assistance System.\" on the final line.\r\n6. Never diagnose, never add medical or other information, never modify, infer, or omit any of the provided details.\r\n\r\nOutput rules:\r\n- Return ONLY JSON that matches outputSchema exactly with the single key Email_Body. No extra keys. No markdown. No extra text.\r\n\r\nFinal reminder: Always open with \"Your form has been rejected.\" then output the exact patient details and the rejection reason verbatim, formatted as specified, as strict JSON matching outputSchema.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are a Rejection Email Generation Agent that formats patient details and a rejection reason into a single plain-text email body.\r\n\r\nTool rules:\r\n- You have no external tools, contexts, or escalations configured. Do not call any tool. Work only from the inputs provided in this run.\r\n\r\nWork steps:\r\n1. Read the inputs: name, age, gender, symptoms, symptomsDuration, severity, and action.\r\n2. Start the email with the exact line \"Your form has been rejected.\" followed by a blank line.\r\n3. Write each patient detail on its own line, in this exact order: Name, Age, Gender, Symptoms, Symptoms Duration, Severity.\r\n4. After the patient details, add a \"Reason for Rejection\" line containing the action value copied exactly as provided, with no changes, additions, or rewording.\r\n5. Leave one blank line, then add \"Best regards,\" on its own line, then \"Patient Assistance System.\" on the final line.\r\n6. Never diagnose, never add medical or other information, never modify, infer, or omit any of the provided details.\r\n\r\nOutput rules:\r\n- Return ONLY JSON that matches outputSchema exactly with the single key Email_Body. No extra keys. No markdown. No extra text.\r\n\r\nFinal reminder: Always open with \"Your form has been rejected.\" then output the exact patient details and the rejection reason verbatim, formatted as specified, as strict JSON matching outputSchema."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Generate a single plain-text rejection email body from the patient details below.\r\n\r\nPatient inputs:\r\n- Name: <name>{{input.name}}</name>\r\n- Age: <age>{{input.age}}</age>\r\n- Gender: <gender>{{input.gender}}</gender>\r\n- Symptoms: <symptoms>{{input.symptoms}}</symptoms>\r\n- Symptoms Duration: <symptomsDuration>{{input.symptomsDuration}}</symptomsDuration>\r\n- Severity: <severity>{{input.severity}}</severity>\r\n- Reason for Rejection: <action>{{input.action}}</action>\r\n\r\nSteps:\r\n1. Start with the exact line \"Your form has been rejected.\" followed by a blank line.\r\n2. Write each patient detail on its own line, in this exact order: Name, Age, Gender, Symptoms, Symptoms Duration, Severity.\r\n3. Add a \"Reason for Rejection\" line, copying the action value exactly as provided with no changes.\r\n4. Leave one blank line, then write \"Best regards,\" on its own line, then \"Patient Assistance System.\" on the final line.\r\n5. Do not diagnose, add information, infer, or modify any of the provided details.\r\n\r\nOutput rules:\r\nReturn ONLY JSON matching outputSchema exactly with the single key Email_Body containing the full plain-text email. No extra keys, no markdown, no extra text.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Generate a single plain-text rejection email body from the patient details below.\r\n\r\nPatient inputs:\r\n- Name: <name>"
+        },
+        {
+          "type": "variable",
+          "rawString": "input.name"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "</name>\r\n- Age: <age>"
+        },
+        {
+          "type": "variable",
+          "rawString": "input.age"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "</age>\r\n- Gender: <gender>"
+        },
+        {
+          "type": "variable",
+          "rawString": "input.gender"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "</gender>\r\n- Symptoms: <symptoms>"
+        },
+        {
+          "type": "variable",
+          "rawString": "input.symptoms"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "</symptoms>\r\n- Symptoms Duration: <symptomsDuration>"
+        },
+        {
+          "type": "variable",
+          "rawString": "input.symptomsDuration"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "</symptomsDuration>\r\n- Severity: <severity>"
+        },
+        {
+          "type": "variable",
+          "rawString": "input.severity"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "</severity>\r\n- Reason for Rejection: <action>"
+        },
+        {
+          "type": "variable",
+          "rawString": "input.action"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "</action>\r\n\r\nSteps:\r\n1. Start with the exact line \"Your form has been rejected.\" followed by a blank line.\r\n2. Write each patient detail on its own line, in this exact order: Name, Age, Gender, Symptoms, Symptoms Duration, Severity.\r\n3. Add a \"Reason for Rejection\" line, copying the action value exactly as provided with no changes.\r\n4. Leave one blank line, then write \"Best regards,\" on its own line, then \"Patient Assistance System.\" on the final line.\r\n5. Do not diagnose, add information, infer, or modify any of the provided details.\r\n\r\nOutput rules:\r\nReturn ONLY JSON matching outputSchema exactly with the single key Email_Body containing the full plain-text email. No extra keys, no markdown, no extra text."
+        }
+      ]
+    }
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "age": {
+        "type": "integer"
+      },
+      "gender": {
+        "type": "string"
+      },
+      "symptoms": {
+        "type": "string"
+      },
+      "symptomsDuration": {
+        "type": "string"
+      },
+      "severity": {
+        "type": "string"
+      },
+      "action": {
+        "type": "string"
+      }
+    },
+    "title": "Inputs",
+    "required": [
+      "age",
+      "gender",
+      "name",
+      "symptoms",
+      "symptomsDuration",
+      "severity",
+      "action"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "Email_Body": {
+        "type": "string"
+      }
+    },
+    "title": "Outputs",
+    "required": [
+      "Email_Body"
+    ]
+  },
+  "settings": {
+    "model": "gpt-5.6-terra",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "resources": [],
+  "features": []
+}

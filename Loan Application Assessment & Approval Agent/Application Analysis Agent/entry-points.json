@@ -1,0 +1,91 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "cd2e0583-fd30-404a-a751-ef2b6738dbc1",
+      "input": {
+        "type": "object",
+        "required": [
+          "applicantName",
+          "age",
+          "employmentType",
+          "monthlyIncome",
+          "requestedLoanAmount",
+          "loanPurpose",
+          "creditScore"
+        ],
+        "properties": {
+          "applicantName": {
+            "type": "string",
+            "description": "Applicant's full name. Validate that it is present and not blank; do not invent it."
+          },
+          "age": {
+            "type": "number",
+            "description": "Applicant age in years. Must be present and at least 18."
+          },
+          "employmentType": {
+            "type": "string",
+            "description": "Applicant employment type. Recognized values are Salaried, Self-employed, Business, Freelance, Contract, and Unemployed."
+          },
+          "monthlyIncome": {
+            "type": "number",
+            "description": "Applicant monthly income in the supplied monetary units. Must be present and at least 0."
+          },
+          "requestedLoanAmount": {
+            "type": "number",
+            "description": "Requested loan amount in the supplied monetary units. Must be present and greater than 0."
+          },
+          "loanPurpose": {
+            "type": "string",
+            "description": "Purpose of the loan. Validate that it is present and not blank; do not infer it."
+          },
+          "creditScore": {
+            "type": "number",
+            "description": "Applicant credit score. Must be present and between 300 and 900 inclusive."
+          }
+        },
+        "title": "Inputs"
+      },
+      "output": {
+        "type": "object",
+        "required": [
+          "isComplete",
+          "missingFields",
+          "loanToIncomeMultiple",
+          "employmentCategory",
+          "flags",
+          "analysisSummary"
+        ],
+        "properties": {
+          "isComplete": {
+            "type": "boolean",
+            "description": "True only when every required input is present and valid; otherwise false."
+          },
+          "missingFields": {
+            "type": "string",
+            "description": "Semicolon-separated list of missing or invalid fields and the factual problem for each; empty string when there are none."
+          },
+          "loanToIncomeMultiple": {
+            "type": "number",
+            "description": "Requested loan amount divided by monthly income multiplied by 12, rounded to 2 decimals; use -1 when the ratio is not computable."
+          },
+          "employmentCategory": {
+            "type": "string",
+            "description": "Mapped employment category: Stable, Moderately Stable, Unstable, or No Stable Income; empty string when employment type is missing or unrecognized."
+          },
+          "flags": {
+            "type": "string",
+            "description": "Semicolon-separated factual flags that apply; empty string when there are none."
+          },
+          "analysisSummary": {
+            "type": "string",
+            "description": "Neutral factual summary in 2 to 3 sentences. Do not state a risk level or approval decision."
+          }
+        }
+      }
+    }
+  ]
+}

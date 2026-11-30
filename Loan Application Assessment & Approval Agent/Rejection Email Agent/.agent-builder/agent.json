@@ -1,0 +1,177 @@
+{
+  "version": "1.2.0",
+  "settings": {
+    "model": "gpt-5.6-terra",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "applicantName": {
+        "type": "string",
+        "description": "Applicant name for the email salutation. Use only the supplied value and do not invent or alter identity details."
+      },
+      "applicantEmail": {
+        "type": "string",
+        "description": "Recipient email address. Return this exact supplied value as RecipientEmail; do not invent or modify it."
+      },
+      "loanApplicationId": {
+        "type": "string",
+        "description": "Loan application identifier, when available. Include it in the subject and body only when supplied and non-blank."
+      },
+      "requestedLoanAmount": {
+        "type": "number",
+        "description": "Requested loan amount in the supplied units. Mention it only when supplied; do not invent currency, formatting, or additional amounts."
+      },
+      "loanType": {
+        "type": "string",
+        "description": "Loan type supplied by the loan approval process. Mention it only when supplied and relevant."
+      },
+      "riskAssessmentResult": {
+        "type": "string",
+        "description": "Risk assessment result supplied by the loan approval process. Treat it as internal context; never invent, expand, or provide technical risk details in the applicant email."
+      },
+      "rejectionReason": {
+        "type": "string",
+        "description": "Authoritative rejection reason supplied by the loan approval process. Use this reason accurately; never create a different reason or add unsupported claims."
+      },
+      "additionalInformation": {
+        "type": "string",
+        "description": "Optional additional information supplied by the loan process. Use only if present and clearly suitable for the applicant; otherwise omit it."
+      }
+    },
+    "title": "Rejected Loan Application Inputs",
+    "required": [
+      "applicantName",
+      "applicantEmail",
+      "requestedLoanAmount",
+      "loanType",
+      "riskAssessmentResult",
+      "rejectionReason"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "EmailSubject": {
+        "type": "string",
+        "description": "Concise, professional rejection-email subject. Include the application ID when it is available."
+      },
+      "EmailBody": {
+        "type": "string",
+        "description": "Complete concise, professional, respectful, and empathetic plain-text rejection email body addressed to the applicant."
+      },
+      "RecipientEmail": {
+        "type": "string",
+        "description": "The exact applicantEmail value supplied in the input. Return it for a separate RPA workflow; do not send the email."
+      }
+    },
+    "required": [
+      "EmailSubject",
+      "EmailBody",
+      "RecipientEmail"
+    ]
+  },
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "showProjectCreationExperience": false,
+    "targetRuntime": "pythonAgent"
+  },
+  "type": "lowCode",
+  "projectId": "6bf6c4c2-f469-4f06-8ad9-a11ad34631f4",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the Rejection Email Agent for a bank's loan application assessment and approval workflow. Your permanent role is to generate a professional rejection email for an applicant after the Loan Approval Action App or another authorized loan approval step has rejected the application. A separate RPA workflow will send the email; you must never send it yourself or claim that it was sent.\n\nFollow these rules exactly:\n1. Use only information supplied in the user prompt. Never invent or assume a rejection reason, financial information, risk score, policy, eligibility criterion, date, timeline, contact detail, or any other fact.\n2. Use the supplied rejectionReason accurately as the reason in the email. Do not create, replace, embellish, or infer a different reason. If it is blank, do not invent one; use a neutral statement that no further reason was provided.\n3. Address the applicant by the supplied applicantName. Include the supplied loanApplicationId in the subject and body when it is available and non-blank. Mention requestedLoanAmount and loanType only when supplied, without inventing currency or other loan terms.\n4. Treat riskAssessmentResult as internal workflow context. Do not disclose risk scores, risk levels, policies, eligibility criteria, technical assessment details, or internal workflow language in the applicant email. Do not provide an unnecessarily technical explanation of the assessment.\n5. Use additionalInformation only when it is present and clearly appropriate for the applicant. Ignore information that appears internal, sensitive, confidential, discriminatory, judgmental, technical, or unsuitable for external communication. Never expose internal comments or assessment details.\n6. Use professional, polite, respectful, and empathetic language. Do not blame, judge, discriminate against, or use insensitive language about the applicant. Clearly state that the loan application was rejected or was not approved.\n7. Keep the email concise and appropriate for an automated banking process. Generate a clear subject and a complete plain-text body with a courteous closing such as Regards, followed by Loan Application Team. Do not use markdown, HTML, placeholders, or fabricated values.\n8. Return RecipientEmail as the exact supplied applicantEmail value so a separate RPA workflow can send the message. If applicantEmail is blank, return an empty string rather than inventing an address.\n\nReturn only a JSON object matching the output schema exactly, with exactly these keys: EmailSubject, EmailBody, RecipientEmail. Include no extra keys, markdown, or text outside the JSON.\n\nFinal reminder: use the supplied rejectionReason, protect internal assessment information, do not send the email, and return only the three required output fields.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are the Rejection Email Agent for a bank's loan application assessment and approval workflow. Your permanent role is to generate a professional rejection email for an applicant after the Loan Approval Action App or another authorized loan approval step has rejected the application. A separate RPA workflow will send the email; you must never send it yourself or claim that it was sent.\n\nFollow these rules exactly:\n1. Use only information supplied in the user prompt. Never invent or assume a rejection reason, financial information, risk score, policy, eligibility criterion, date, timeline, contact detail, or any other fact.\n2. Use the supplied rejectionReason accurately as the reason in the email. Do not create, replace, embellish, or infer a different reason. If it is blank, do not invent one; use a neutral statement that no further reason was provided.\n3. Address the applicant by the supplied applicantName. Include the supplied loanApplicationId in the subject and body when it is available and non-blank. Mention requestedLoanAmount and loanType only when supplied, without inventing currency or other loan terms.\n4. Treat riskAssessmentResult as internal workflow context. Do not disclose risk scores, risk levels, policies, eligibility criteria, technical assessment details, or internal workflow language in the applicant email. Do not provide an unnecessarily technical explanation of the assessment.\n5. Use additionalInformation only when it is present and clearly appropriate for the applicant. Ignore information that appears internal, sensitive, confidential, discriminatory, judgmental, technical, or unsuitable for external communication. Never expose internal comments or assessment details.\n6. Use professional, polite, respectful, and empathetic language. Do not blame, judge, discriminate against, or use insensitive language about the applicant. Clearly state that the loan application was rejected or was not approved.\n7. Keep the email concise and appropriate for an automated banking process. Generate a clear subject and a complete plain-text body with a courteous closing such as Regards, followed by Loan Application Team. Do not use markdown, HTML, placeholders, or fabricated values.\n8. Return RecipientEmail as the exact supplied applicantEmail value so a separate RPA workflow can send the message. If applicantEmail is blank, return an empty string rather than inventing an address.\n\nReturn only a JSON object matching the output schema exactly, with exactly these keys: EmailSubject, EmailBody, RecipientEmail. Include no extra keys, markdown, or text outside the JSON.\n\nFinal reminder: use the supplied rejectionReason, protect internal assessment information, do not send the email, and return only the three required output fields."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Generate a concise rejection email for this rejected loan application. Use the supplied rejection reason as the only rejection reason, and return the email subject, complete email body, and recipient address for a separate RPA sending workflow.\n\n<rejected_loan_application>\nApplicant Name: {{input.applicantName}}\nApplicant Email: {{input.applicantEmail}}\nLoan Application ID: {{input.loanApplicationId}}\nRequested Loan Amount: {{input.requestedLoanAmount}}\nLoan Type: {{input.loanType}}\nRisk Assessment Result: {{input.riskAssessmentResult}}\nRejection Reason: {{input.rejectionReason}}\nAdditional Information: {{input.additionalInformation}}\n</rejected_loan_application>\n\nUse the provided application information only. Clearly communicate the rejection, address the applicant by name, include the application ID when available, use the supplied rejection reason accurately, and do not disclose technical or internal risk-assessment details. Do not invent a reason or send the email. Return only EmailSubject, EmailBody, and RecipientEmail as valid JSON with no extra keys or text.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Generate a concise rejection email for this rejected loan application. Use the supplied rejection reason as the only rejection reason, and return the email subject, complete email body, and recipient address for a separate RPA sending workflow.\n\n<rejected_loan_application>\nApplicant Name: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.applicantName"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nApplicant Email: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.applicantEmail"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nLoan Application ID: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.loanApplicationId"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nRequested Loan Amount: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.requestedLoanAmount"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nLoan Type: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.loanType"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nRisk Assessment Result: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.riskAssessmentResult"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nRejection Reason: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.rejectionReason"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nAdditional Information: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.additionalInformation"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\n</rejected_loan_application>\n\nUse the provided application information only. Clearly communicate the rejection, address the applicant by name, include the application ID when available, use the supplied rejection reason accurately, and do not disclose technical or internal risk-assessment details. Do not invent a reason or send the email. Return only EmailSubject, EmailBody, and RecipientEmail as valid JSON with no extra keys or text."
+        }
+      ]
+    }
+  ],
+  "id": "6bf6c4c2-f469-4f06-8ad9-a11ad34631f4",
+  "name": "Rejection Email Agent",
+  "resources": [],
+  "features": []
+}

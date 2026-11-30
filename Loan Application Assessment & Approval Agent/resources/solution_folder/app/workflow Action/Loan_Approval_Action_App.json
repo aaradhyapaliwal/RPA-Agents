@@ -1,0 +1,45 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Loan Approval Action App",
+    "kind": "app",
+    "type": "workflow Action",
+    "apiVersion": "apps.uipath.com/v1",
+    "projectKey": "b65f9f66-f69c-4ab2-8f86-36dd585bec41",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "name": "Loan Approval Action App",
+        "kind": "appVersion"
+      },
+      {
+        "name": "Loan Approval Action App",
+        "kind": "process"
+      }
+    ],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "Loan Approval Action App",
+      "description": null,
+      "type": "workflow Action",
+      "version": null,
+      "appSystemName": null,
+      "appVersionRef": {
+        "key": "8d982409-bfb5-4b8f-8ef6-61d1fcd244fc"
+      },
+      "codeBehindProcess": {
+        "key": "7c5cab87-444c-41e4-8fd6-2daac6ab7dc1"
+      },
+      "actionSchema": null,
+      "manualActivationActions": null
+    },
+    "locks": [],
+    "key": "da03bb9f-ea01-4af8-a6bb-d67ad55ab6a4"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "uniqueId": "a42f5675-27c7-8227-3c1e-3d0ff75b037f",
+      "type": "agent",
+      "input": {
+        "type": "object",
+        "properties": {
+          "applicantName": {
+            "type": "string",
+            "description": "Applicant name for the email salutation. Use only the supplied value and do not invent or alter identity details."
+          },
+          "applicantEmail": {
+            "type": "string",
+            "description": "Recipient email address. Return this exact supplied value as RecipientEmail; do not invent or modify it."
+          },
+          "loanApplicationId": {
+            "type": "string",
+            "description": "Loan application identifier, when available. Include it in the subject and body only when supplied and non-blank."
+          },
+          "requestedLoanAmount": {
+            "type": "number",
+            "description": "Requested loan amount in the supplied units. Mention it only when supplied; do not invent currency, formatting, or additional amounts."
+          },
+          "loanType": {
+            "type": "string",
+            "description": "Loan type supplied by the loan approval process. Mention it only when supplied and relevant."
+          },
+          "riskAssessmentResult": {
+            "type": "string",
+            "description": "Risk assessment result supplied by the loan approval process. Treat it as internal context; never invent, expand, or provide technical risk details in the applicant email."
+          },
+          "rejectionReason": {
+            "type": "string",
+            "description": "Authoritative rejection reason supplied by the loan approval process. Use this reason accurately; never create a different reason or add unsupported claims."
+          },
+          "additionalInformation": {
+            "type": "string",
+            "description": "Optional additional information supplied by the loan process. Use only if present and clearly suitable for the applicant; otherwise omit it."
+          }
+        },
+        "title": "Rejected Loan Application Inputs",
+        "required": [
+          "applicantName",
+          "applicantEmail",
+          "requestedLoanAmount",
+          "loanType",
+          "riskAssessmentResult",
+          "rejectionReason"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "EmailSubject": {
+            "type": "string",
+            "description": "Concise, professional rejection-email subject. Include the application ID when it is available."
+          },
+          "EmailBody": {
+            "type": "string",
+            "description": "Complete concise, professional, respectful, and empathetic plain-text rejection email body addressed to the applicant."
+          },
+          "RecipientEmail": {
+            "type": "string",
+            "description": "The exact applicantEmail value supplied in the input. Return it for a separate RPA workflow; do not send the email."
+          }
+        },
+        "required": [
+          "EmailSubject",
+          "EmailBody",
+          "RecipientEmail"
+        ]
+      }
+    }
+  ]
+}

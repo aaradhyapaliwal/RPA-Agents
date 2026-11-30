@@ -1,0 +1,54 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "fce9c8b9-0560-4700-ad61-8f9560a15242",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "evaluatorRefs": [
+    "c14b759c-868b-48df-9ff9-4b2db68b0c3d"
+  ],
+  "evaluations": [
+    {
+      "id": "b054eb24-a777-423b-8256-616901b2dfa9",
+      "name": "Debug Run 10/4/2026, 9:46:17 PM",
+      "inputs": {
+        "applicantName": "John Doe",
+        "age": 35,
+        "employmentType": "Full-time",
+        "monthlyIncome": 4500,
+        "requestedLoanAmount": 75000,
+        "loanPurpose": "Home renovation",
+        "creditScore": 720,
+        "isComplete": true,
+        "missingFields": "",
+        "loanToIncomeMultiple": 1.39,
+        "employmentCategory": "Stable",
+        "flags": "None",
+        "analysisSummary": "Applicant is employed full-time with a stable income of $4,500 per month. Credit score is 720, indicating medium creditworthiness. Loan-to-income multiple is 1.39, which is within the low-risk range. All required fields are complete and valid."
+      },
+      "expectedOutput": {
+        "creditScoreLevel": "Medium",
+        "employmentLevel": "Low",
+        "loanToIncomeLevel": "Low",
+        "riskLevel": "Medium",
+        "riskScore": 1.3,
+        "recommendedAction": "Recommend approval on standard terms",
+        "riskReasons": "The credit score of 720 falls in the Medium range, indicating moderate creditworthiness. The employment category is Stable, which is classified as Low risk. The loan-to-income multiple of 1.39 is within the Low-risk range. All required fields are complete and valid."
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "fce9c8b9-0560-4700-ad61-8f9560a15242",
+      "createdAt": "2026-10-04T16:16:17.578Z",
+      "updatedAt": "2026-10-04T16:16:17.578Z",
+      "source": "firstSuccessfulRun"
+    }
+  ],
+  "modelSettings": [],
+  "createdAt": "2026-10-04T15:49:28.539Z",
+  "updatedAt": "2026-10-04T16:16:17.578Z",
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false
+}

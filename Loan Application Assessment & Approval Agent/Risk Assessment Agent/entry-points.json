@@ -1,0 +1,126 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "uniqueId": "1914acd1-1051-4573-b0c1-5a91746ffee8",
+      "type": "agent",
+      "input": {
+        "type": "object",
+        "properties": {
+          "applicantName": {
+            "type": "string",
+            "description": "Applicant name supplied by the upstream application analysis. Use only as provided."
+          },
+          "age": {
+            "type": "number",
+            "description": "Applicant age in years supplied by the upstream application analysis."
+          },
+          "employmentType": {
+            "type": "string",
+            "description": "Applicant employment type supplied by the upstream application analysis."
+          },
+          "monthlyIncome": {
+            "type": "number",
+            "description": "Applicant monthly income in the supplied monetary units."
+          },
+          "requestedLoanAmount": {
+            "type": "number",
+            "description": "Requested loan amount in the supplied monetary units."
+          },
+          "loanPurpose": {
+            "type": "string",
+            "description": "Loan purpose supplied by the upstream application analysis."
+          },
+          "creditScore": {
+            "type": "number",
+            "description": "Applicant credit score to classify using the defined criteria table."
+          },
+          "isComplete": {
+            "type": "boolean",
+            "description": "Whether the upstream application analysis found every required application field present and valid."
+          },
+          "missingFields": {
+            "type": "string",
+            "description": "Missing or invalid application fields identified by the upstream application analysis."
+          },
+          "loanToIncomeMultiple": {
+            "type": "number",
+            "description": "Requested loan amount divided by annual income, supplied by the upstream application analysis; -1 means no income and no computable ratio."
+          },
+          "employmentCategory": {
+            "type": "string",
+            "description": "Employment category supplied by the upstream application analysis, such as Stable, Moderately Stable, Unstable, or No Stable Income."
+          },
+          "flags": {
+            "type": "string",
+            "description": "Factual application flags supplied by the upstream application analysis."
+          },
+          "analysisSummary": {
+            "type": "string",
+            "description": "Neutral factual summary supplied by the upstream application analysis."
+          }
+        },
+        "title": "Loan Risk Assessment Inputs",
+        "required": [
+          "applicantName",
+          "age",
+          "employmentType",
+          "monthlyIncome",
+          "requestedLoanAmount",
+          "loanPurpose",
+          "creditScore",
+          "isComplete",
+          "missingFields",
+          "loanToIncomeMultiple",
+          "employmentCategory",
+          "flags",
+          "analysisSummary"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "creditScoreLevel": {
+            "type": "string",
+            "description": "Credit criterion level: Low, Medium, High, or Critical, based only on the source-of-truth credit score ranges."
+          },
+          "employmentLevel": {
+            "type": "string",
+            "description": "Employment criterion level: Low, Medium, High, or Critical, based only on the source-of-truth employment categories."
+          },
+          "loanToIncomeLevel": {
+            "type": "string",
+            "description": "Loan-to-income criterion level: Low, Medium, High, or Critical, based only on the source-of-truth multiple ranges."
+          },
+          "riskLevel": {
+            "type": "string",
+            "description": "Overall recommendation level: Low, Medium, High, or Critical. This is not a final lending decision."
+          },
+          "riskScore": {
+            "type": "number",
+            "description": "Average of the three criterion points, where Low=1, Medium=2, High=3, and Critical=4, rounded to 1 decimal; valid range is 1.0 to 4.0."
+          },
+          "recommendedAction": {
+            "type": "string",
+            "description": "Action mapped from the overall risk level, or Request missing information when isComplete is false. A human manager makes the final decision."
+          },
+          "riskReasons": {
+            "type": "string",
+            "description": "Simple-language explanation of the top three factors driving the level, quoting actual supplied values and matched criterion levels."
+          }
+        },
+        "required": [
+          "creditScoreLevel",
+          "employmentLevel",
+          "loanToIncomeLevel",
+          "riskLevel",
+          "riskScore",
+          "recommendedAction",
+          "riskReasons"
+        ]
+      }
+    }
+  ]
+}

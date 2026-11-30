@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "tenants": [
+    {
+      "tenantKey": "2d51f728-e4c8-42ee-883d-06b2300f1d9c",
+      "resources": [
+        {
+          "solutionResourceKey": "daf89246-77b7-40ea-bb06-89a4f7e4ccf8",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "daf89246-77b7-40ea-bb06-89a4f7e4ccf8",
+            "resourceName": "2405250@kiit.ac.in",
+            "folderKey": "57a28d73-5a78-4be4-9296-c0ba8e305c7d",
+            "folderFullyQualifiedName": "2405250@kiit.ac.in\u0027s workspace",
+            "folderPath": "eb755b3a-32a4-4745-98c0-b763d4bd4ae2.57a28d73-5a78-4be4-9296-c0ba8e305c7d",
+            "type": "Reference",
+            "kind": "connection"
+          }
+        }
+      ]
+    }
+  ]
+}

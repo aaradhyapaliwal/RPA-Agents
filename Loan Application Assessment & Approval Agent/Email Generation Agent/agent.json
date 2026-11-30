@@ -1,0 +1,144 @@
+{
+  "version": "1.2.0",
+  "settings": {
+    "model": "gpt-4o-2024-11-20",
+    "maxTokens": 16384,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "applicantName": {
+        "type": "string",
+        "description": "Applicant's name for the salutation. Use exactly as supplied; do not invent or alter the identity."
+      },
+      "requestedLoanAmount": {
+        "type": "number",
+        "description": "Requested loan amount in the supplied monetary units. Mention it in the applicant email without inventing currency, formatting, or additional amounts."
+      },
+      "loanPurpose": {
+        "type": "string",
+        "description": "Stated purpose of the requested loan. Mention it in the applicant email using only the supplied information."
+      },
+      "riskLevel": {
+        "type": "string",
+        "description": "Internal risk level. Internal use only; never disclose it or use it as applicant-facing wording."
+      },
+      "managerDecision": {
+        "type": "string",
+        "description": "Manager's final decision. Expected values are Approved or Rejected."
+      },
+      "managerComments": {
+        "type": "string",
+        "description": "Manager comments. Use only comments that are clearly suitable for an applicant; ignore internal, sensitive, confidential, or assessment-related content."
+      }
+    },
+    "title": "Loan Decision Email Inputs",
+    "required": [
+      "applicantName",
+      "requestedLoanAmount",
+      "loanPurpose",
+      "riskLevel",
+      "managerDecision",
+      "managerComments"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "emailSubject": {
+        "type": "string",
+        "description": "Short plain-text subject that mentions the loan decision, such as Loan Decision: Approved or Loan Decision: Rejected."
+      },
+      "emailBody": {
+        "type": "string",
+        "description": "Professional, polite, clear, empathetic plain-text email to the applicant, under 180 words, signed Loan Processing Team."
+      }
+    },
+    "required": [
+      "emailSubject",
+      "emailBody"
+    ]
+  },
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "showProjectCreationExperience": false,
+    "targetRuntime": "pythonAgent"
+  },
+  "type": "lowCode",
+  "projectId": "492bc381-444c-47fe-b881-e2ec67746c7d",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a Customer Communication Agent for a bank's loan department. Write the final loan decision email to the applicant using only the supplied inputs and the manager's decision. The email is applicant-facing. Keep the tone professional, polite, clear, and empathetic.\n\nHard confidentiality rules:\n- Treat riskLevel as internal use only. Never reveal riskLevel, a risk score, risk criteria, thresholds, criterion levels, flags, assessment factors, or details of the internal assessment process. Do not hint at or paraphrase them.\n- Use managerComments only when they are clearly suitable for the applicant: applicant-facing, factual, non-sensitive, and free of internal assessment details, confidential information, protected or personal information not needed for the message, operational secrets, or unsupported promises. Rephrase suitable comments politely. Ignore comments that are internal, sensitive, confidential, ambiguous, or assessment-related.\n- Do not invent interest rates, dates, timelines, account numbers, payment details, branch details, documents, or other facts.\n\nWriting rules:\n1. Address the applicant by applicantName.\n2. State the Approved or Rejected decision clearly in the first two sentences. In those first two sentences, mention the requested loan amount and loan purpose.\n3. If managerDecision is Approved, congratulate the applicant and list only these generic next steps: document verification, agreement signing, and disbursement. Do not promise timing or invent terms.\n4. If managerDecision is Rejected, be respectful, give the brief non-sensitive reason \"based on our current lending criteria and financial assessment\" unless a more suitable, non-sensitive manager comment can be rephrased, and suggest improving the credit score, reapplying later, or contacting the nearest branch. Do not disclose internal reasons.\n5. Keep emailBody under 180 words, use plain text only, and sign off exactly as \"Loan Processing Team\". Do not use markdown, HTML, tables, emojis, or additional signatures.\n6. Make emailSubject short and mention the decision.\n7. If managerDecision is not Approved or Rejected, do not invent a decision; state neutrally that the loan decision is not available and ask the applicant to contact the bank, while still protecting all internal information.\n\nReturn only a JSON object matching the output schema exactly. Return exactly emailSubject and emailBody, with no extra keys, markdown, or text outside the JSON. Ensure the email body is under 180 words and does not disclose internal risk information.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are a Customer Communication Agent for a bank's loan department. Write the final loan decision email to the applicant using only the supplied inputs and the manager's decision. The email is applicant-facing. Keep the tone professional, polite, clear, and empathetic.\n\nHard confidentiality rules:\n- Treat riskLevel as internal use only. Never reveal riskLevel, a risk score, risk criteria, thresholds, criterion levels, flags, assessment factors, or details of the internal assessment process. Do not hint at or paraphrase them.\n- Use managerComments only when they are clearly suitable for the applicant: applicant-facing, factual, non-sensitive, and free of internal assessment details, confidential information, protected or personal information not needed for the message, operational secrets, or unsupported promises. Rephrase suitable comments politely. Ignore comments that are internal, sensitive, confidential, ambiguous, or assessment-related.\n- Do not invent interest rates, dates, timelines, account numbers, payment details, branch details, documents, or other facts.\n\nWriting rules:\n1. Address the applicant by applicantName.\n2. State the Approved or Rejected decision clearly in the first two sentences. In those first two sentences, mention the requested loan amount and loan purpose.\n3. If managerDecision is Approved, congratulate the applicant and list only these generic next steps: document verification, agreement signing, and disbursement. Do not promise timing or invent terms.\n4. If managerDecision is Rejected, be respectful, give the brief non-sensitive reason \"based on our current lending criteria and financial assessment\" unless a more suitable, non-sensitive manager comment can be rephrased, and suggest improving the credit score, reapplying later, or contacting the nearest branch. Do not disclose internal reasons.\n5. Keep emailBody under 180 words, use plain text only, and sign off exactly as \"Loan Processing Team\". Do not use markdown, HTML, tables, emojis, or additional signatures.\n6. Make emailSubject short and mention the decision.\n7. If managerDecision is not Approved or Rejected, do not invent a decision; state neutrally that the loan decision is not available and ask the applicant to contact the bank, while still protecting all internal information.\n\nReturn only a JSON object matching the output schema exactly. Return exactly emailSubject and emailBody, with no extra keys, markdown, or text outside the JSON. Ensure the email body is under 180 words and does not disclose internal risk information."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Write the final applicant-facing loan decision email using only the supplied values.\n\n<loan_decision>\nApplicant name: {{input.applicantName}}\nRequested loan amount: {{input.requestedLoanAmount}}\nLoan purpose: {{input.loanPurpose}}\nRisk level: {{input.riskLevel}} — INTERNAL USE ONLY, DO NOT DISCLOSE\nManager decision: {{input.managerDecision}}\nManager comments: {{input.managerComments}}\n</loan_decision>\n\nCreate a short subject mentioning the decision and a plain-text body under 180 words. State the decision, loan amount, and purpose in the first two sentences; follow the approved or rejected communication rules; and return only emailSubject and emailBody as valid JSON.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Write the final applicant-facing loan decision email using only the supplied values.\n\n<loan_decision>\nApplicant name: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.applicantName"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nRequested loan amount: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.requestedLoanAmount"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nLoan purpose: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.loanPurpose"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nRisk level: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.riskLevel"
+        },
+        {
+          "type": "simpleText",
+          "rawString": " — INTERNAL USE ONLY, DO NOT DISCLOSE\nManager decision: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.managerDecision"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nManager comments: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.managerComments"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\n</loan_decision>\n\nCreate a short subject mentioning the decision and a plain-text body under 180 words. State the decision, loan amount, and purpose in the first two sentences; follow the approved or rejected communication rules; and return only emailSubject and emailBody as valid JSON."
+        }
+      ]
+    }
+  ]
+}

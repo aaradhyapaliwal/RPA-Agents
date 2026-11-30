@@ -1,0 +1,48 @@
+{
+  "DocVersion": "1.0.0",
+  "StudioMinVersion": "2025.04.0",
+  "SolutionId": "a2dd3722-bf8a-49c6-f231-08df18ac294b",
+  "Projects": [
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "Reject Email Generation Agent/project.uiproj",
+      "Id": "645bdc79-1815-42f4-800d-004d0759853e"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "Query Assistance Agent/project.uiproj",
+      "Id": "6dde4595-bb43-420c-b9b0-56290e2c9930"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "Email Generation Agent/project.uiproj",
+      "Id": "25e3234f-faa0-4217-a2c3-ef7c48ea132e"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "Severity Analysis Agent/project.uiproj",
+      "Id": "7d60187a-18a2-4e17-90e4-6b9d412a85aa"
+    },
+    {
+      "Type": "ProcessOrchestration",
+      "ProjectRelativePath": "Maestro BPMN/project.uiproj",
+      "Id": "30549df7-c22f-44f6-b92b-84a0a03b7b8e"
+    },
+    {
+      "Type": "WebApp",
+      "ProjectRelativePath": "Doctor Approval App/project.uiproj",
+      "Id": "cc22feb3-7dd8-4dd4-9daf-809d7ff2b05e"
+    },
+    {
+      "Type": "Process",
+      "ProjectRelativePath": "Send Email/project.uiproj",
+      "Id": "9887873c-893e-48f8-998a-a18c12e8932b"
+    },
+    {
+      "Type": "Process",
+      "ProjectRelativePath": "Send Email 2/project.uiproj",
+      "Id": "f25be9a6-ca4c-4e44-8b43-a9671f054080"
+    }
+  ],
+  "AutomationHubIdeaUrl": null
+}

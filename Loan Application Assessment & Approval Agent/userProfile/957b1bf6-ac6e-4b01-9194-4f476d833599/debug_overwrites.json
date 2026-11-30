@@ -1,0 +1,62 @@
+{
+  "docVersion": "1.0.0",
+  "tenants": [
+    {
+      "tenantKey": "2d51f728-e4c8-42ee-883d-06b2300f1d9c",
+      "resources": [
+        {
+          "solutionResourceKey": "d4612293-2aba-49bd-8827-08df1fbab559",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "d4612293-2aba-49bd-8827-08df1fbab559",
+            "resourceName": "Loan Risk Criteria Index",
+            "folderKey": "6cb5e926-c043-4096-88ae-2af05db1ef82",
+            "folderFullyQualifiedName": "Shared/Loan Approval System",
+            "folderPath": "0d271e03-40a1-4dfa-8934-2d50f82bcfb9.6cb5e926-c043-4096-88ae-2af05db1ef82",
+            "type": "Reference",
+            "kind": "index"
+          }
+        },
+        {
+          "solutionResourceKey": "c3410147-78bb-4a4a-880a-065b22b16546",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "c3410147-78bb-4a4a-880a-065b22b16546",
+            "resourceName": "Loan Risk Criteria Bucket",
+            "folderKey": "6cb5e926-c043-4096-88ae-2af05db1ef82",
+            "folderFullyQualifiedName": "Shared/Loan Approval System",
+            "folderPath": "0d271e03-40a1-4dfa-8934-2d50f82bcfb9.6cb5e926-c043-4096-88ae-2af05db1ef82",
+            "type": "Reference",
+            "kind": "bucket"
+          }
+        },
+        {
+          "solutionResourceKey": "4f72ba97-d9a3-4dac-acc0-1b22db8fc053",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "3e8e9ff4-2e4d-4fe4-b551-7a08a8e7f24d",
+            "resourceName": "2405250@kiit.ac.in",
+            "folderKey": "6cb5e926-c043-4096-88ae-2af05db1ef82",
+            "folderFullyQualifiedName": "Shared/Loan Approval System",
+            "folderPath": "0d271e03-40a1-4dfa-8934-2d50f82bcfb9.6cb5e926-c043-4096-88ae-2af05db1ef82",
+            "type": "Reference",
+            "kind": "connection"
+          }
+        },
+        {
+          "solutionResourceKey": "3e8e9ff4-2e4d-4fe4-b551-7a08a8e7f24d",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "3e8e9ff4-2e4d-4fe4-b551-7a08a8e7f24d",
+            "resourceName": "2405250@kiit.ac.in",
+            "folderKey": "6cb5e926-c043-4096-88ae-2af05db1ef82",
+            "folderFullyQualifiedName": "Shared/Loan Approval System",
+            "folderPath": "0d271e03-40a1-4dfa-8934-2d50f82bcfb9.6cb5e926-c043-4096-88ae-2af05db1ef82",
+            "type": "Reference",
+            "kind": "connection"
+          }
+        }
+      ]
+    }
+  ]
+}

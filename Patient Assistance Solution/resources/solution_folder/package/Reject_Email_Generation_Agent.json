@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Reject Email Generation Agent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "645bdc79-1815-42f4-800d-004d0759853e",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Reject Email Generation Agent",
+      "description": null
+    },
+    "locks": [],
+    "key": "8379101a-d6bf-4fa2-90e2-22e67f4123e7"
+  }
+}

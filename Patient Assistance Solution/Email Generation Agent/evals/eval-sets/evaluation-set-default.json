@@ -1,0 +1,42 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "8ed68b7f-59e3-44ce-8c8f-e22a1d63b022",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "evaluatorRefs": [
+    "f5bdcb13-ee4a-4b83-89e4-fd347532aac3"
+  ],
+  "evaluations": [
+    {
+      "id": "96249085-0ff2-4dd0-b0ba-f3eaba546bd8",
+      "name": "Debug Run 9/25/2026, 10:28:03 PM",
+      "inputs": {
+        "Name": "Marisol Vega",
+        "Age": "42 years old",
+        "Gender": "Female",
+        "Symptoms": "Persistent dry cough and sore throat, worse at night",
+        "Symptoms_Duration": "5 days",
+        "Severity": "Moderate",
+        "Action": "Schedule an appointment with your primary care provider within the next few days."
+      },
+      "expectedOutput": {
+        "Email_Body": "Name: Marisol Vega\nAge: 42 years old\nGender: Female\nSymptoms: Persistent dry cough and sore throat, worse at night\nSymptoms Duration: 5 days\nSeverity: Moderate\nRecommended Action: Schedule an appointment with your primary care provider within the next few days.\n\nBest regards,\nPatient Assistance System."
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "8ed68b7f-59e3-44ce-8c8f-e22a1d63b022",
+      "createdAt": "2026-09-25T16:58:03.807Z",
+      "updatedAt": "2026-09-25T16:58:03.807Z",
+      "source": "firstSuccessfulRun"
+    }
+  ],
+  "modelSettings": [],
+  "createdAt": "2026-09-25T16:43:42.886Z",
+  "updatedAt": "2026-09-25T16:58:03.807Z",
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false
+}

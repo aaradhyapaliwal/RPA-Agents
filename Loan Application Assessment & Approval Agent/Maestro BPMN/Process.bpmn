@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:uipath="http://uipath.org/schema/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" exporter="UiPath Studio Web (https://uipath.com)" exporterVersion="c79c3fb7">
+  <bpmn:process id="Process_1" name="Process">
+    <bpmn:extensionElements>
+      <uipath:variables version="v1">
+        <uipath:input id="vvkEQK5pd" name="applicantName" type="string" elementId="Event_start" default="" />
+        <uipath:input id="vYyDPhnmR" name="age" type="integer" elementId="Event_start" default="0" />
+        <uipath:input id="vaoVo9BsY" name="employmentType" type="string" elementId="Event_start" default="" />
+        <uipath:input id="vhZavzrid" name="monthlyIncome" type="integer" elementId="Event_start" default="0" />
+        <uipath:input id="vPrsN4mUJ" name="requestedLoanAmount" type="double" elementId="Event_start" default="0" />
+        <uipath:input id="vPrI8lnth" name="loanPurpose" type="string" elementId="Event_start" default="" />
+        <uipath:input id="vsoDG902A" name="creditScore" type="integer" elementId="Event_start" default="0" />
+        <uipath:input id="va2iq8zD6" name="applicantEmail" type="string" elementId="Event_start" default="" />
+        <uipath:inputOutput id="error2" name="Error" type="jsonSchema" elementId="Activity_w7IWg7"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="creditScoreLevel" name="creditScoreLevel" type="string" elementId="Activity_w7IWg7" />
+        <uipath:inputOutput id="employmentLevel" name="employmentLevel" type="string" elementId="Activity_w7IWg7" />
+        <uipath:inputOutput id="loanToIncomeLevel" name="loanToIncomeLevel" type="string" elementId="Activity_w7IWg7" />
+        <uipath:inputOutput id="riskLevel" name="riskLevel" type="string" elementId="Activity_w7IWg7" />
+        <uipath:inputOutput id="riskScore" name="riskScore" type="number" elementId="Activity_w7IWg7" />
+        <uipath:inputOutput id="recommendedAction" name="recommendedAction" type="string" elementId="Activity_w7IWg7" />
+        <uipath:inputOutput id="riskReasons" name="riskReasons" type="string" elementId="Activity_w7IWg7" />
+        <uipath:inputOutput id="error4" name="Error" type="jsonSchema" elementId="Activity_loUxyw"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="emailSubject" name="emailSubject" type="string" elementId="Activity_loUxyw" />
+        <uipath:inputOutput id="emailBody" name="emailBody" type="string" elementId="Activity_loUxyw" />
+        <uipath:inputOutput id="error3" name="Error" type="jsonSchema" elementId="Activity_huyC3U"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="managerDecision" name="managerDecision" type="string" elementId="Activity_huyC3U" />
+        <uipath:inputOutput id="managerComments" name="managerComments" type="string" elementId="Activity_huyC3U" />
+        <uipath:inputOutput id="action" name="Action" type="string" elementId="Activity_huyC3U" />
+        <uipath:inputOutput id="hitlTask" name="hitlTask" type="jsonSchema" elementId="Activity_huyC3U"><![CDATA[{"type":"object","displayName":"All Task Properties","properties":{"Id":{"type":"integer","description":"Task identifier"},"Key":{"type":"string","description":"Unique task identifier (UUID)"},"Title":{"type":"string","description":"Task title"},"Status":{"type":"string","description":"Task status: Unassigned, Pending, or Completed"},"Action":{"type":"string","description":"Action taken on the task"},"ActionLabel":{"type":"string","description":"Action display label"},"Priority":{"type":"string","description":"Task priority: Low, Medium, High, or Critical"},"Type":{"type":"string","description":"Task type (e.g. FormTask, AppTask, QuickFormTask)"},"Data":{"type":"object","description":"Task form field values"},"CompletedByUser":{"type":"object","description":"User who completed the task","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}},"AssignedToUser":{"type":"object","description":"User currently assigned to the task","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}},"AssignedToUserId":{"type":"integer","description":"ID of the assigned user"},"TaskAssignmentCriteria":{"type":"string","description":"Assignment criteria: SingleUser, Workload, AllUsers, RoundRobin, or Hierarchy"},"TaskAssignees":{"type":"array","description":"List of users assigned to the task","items":{"type":"object","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}}},"CompletionTime":{"type":"string","description":"Task completion timestamp"},"CreationTime":{"type":"string","description":"Task creation timestamp"},"LastModificationTime":{"type":"string","description":"Last modification timestamp"},"LastAssignedTime":{"type":"string","description":"Last assignment timestamp"},"OrganizationUnitId":{"type":"integer","description":"Folder/organization unit ID"},"OrganizationUnitFullyQualifiedName":{"type":"string","description":"Fully qualified folder name"},"ParentOperationId":{"type":"string","description":"Operation ID that created this task"},"CreatorJobKey":{"type":"string","description":"Key of the job that created this task (UUID)"},"ExternalTag":{"type":"string","description":"External system identifier"},"ProcessingTime":{"type":"integer","description":"Time spent in assigned state"},"WaitJobState":{"type":"string","description":"State of the waiting job"},"WaitJobKey":{"type":"string","description":"Key of the waiting job (UUID)"},"TaskSchemaKey":{"type":"string","description":"Schema key for QuickFormTask (UUID)"},"IsDeleted":{"type":"boolean"},"IsCurrentUserInAllUserAssignedGroup":{"type":"boolean"},"CreatorUserId":{"type":"integer","description":"ID of the user who created the task"},"LastModifierUserId":{"type":"integer","description":"ID of the last user to modify the task"},"DeleterUserId":{"type":"integer"},"DeletionTime":{"type":"string"},"Tags":{"type":"array","description":"Tags associated to the task","items":{"type":"object","properties":{"Name":{"type":"string"},"DisplayName":{"type":"string"},"Value":{"type":"string"},"DisplayValue":{"type":"string"}}}},"TaskDefinitionPropertiesId":{"type":"integer","description":"Task definition properties ID"},"AppTasksMetadata":{"type":"object","description":"App task metadata","properties":{"Id":{"type":"integer"},"AppId":{"type":"string","description":"Associated App ID"},"AppVersion":{"type":"integer","description":"Associated App version"},"AppProcessKey":{"type":"string","description":"App process key (UUID)"},"FolderKey":{"type":"string","description":"Folder key (UUID)"},"Runtime":{"type":"string","description":"Serverless or Unattended"},"AppType":{"type":"string","description":"Custom or Dynamic"},"CreationTime":{"type":"string"},"CreatorUserId":{"type":"integer"},"CreatorUserKey":{"type":"string","description":"Creator user key (UUID)"}}},"TaskSlaDetails":{"type":"array","description":"Task SLA details","items":{"type":"object","properties":{"ExpiryTime":{"type":"string","description":"SLA expiry timestamp"},"StartCriteria":{"type":"string","description":"TaskCreated, TaskAssigned, or TaskCompleted"},"EndCriteria":{"type":"string","description":"TaskCreated, TaskAssigned, or TaskCompleted"},"Status":{"type":"string","description":"OverdueLater, OverdueSoon, Overdue, or CompletedInTime"}}}},"TaskSource":{"type":"object","description":"Task source information","properties":{"SourceName":{"type":"string","description":"Agent, Workflow, Maestro, CaseManagement, or Default"},"SourceId":{"type":"string"},"JobId":{"type":"string"}}}},"$schema":"http://json-schema.org/draft-07/schema#"}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error" name="Error" type="jsonSchema" elementId="Activity_3UzuPI"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="isComplete" name="isComplete" type="boolean" elementId="Activity_3UzuPI" />
+        <uipath:inputOutput id="missingFields" name="missingFields" type="string" elementId="Activity_3UzuPI" />
+        <uipath:inputOutput id="loanToIncomeMultiple" name="loanToIncomeMultiple" type="number" elementId="Activity_3UzuPI" />
+        <uipath:inputOutput id="employmentCategory" name="employmentCategory" type="string" elementId="Activity_3UzuPI" />
+        <uipath:inputOutput id="flags" name="flags" type="string" elementId="Activity_3UzuPI" />
+        <uipath:inputOutput id="analysisSummary" name="analysisSummary" type="string" elementId="Activity_3UzuPI" />
+        <uipath:inputOutput id="applicantName" name="applicantName" type="string" elementId="Event_start" />
+        <uipath:inputOutput id="age" name="age" type="integer" elementId="Event_start" />
+        <uipath:inputOutput id="employmentType" name="employmentType" type="string" elementId="Event_start" />
+        <uipath:inputOutput id="monthlyIncome" name="monthlyIncome" type="integer" elementId="Event_start" />
+        <uipath:inputOutput id="requestedLoanAmount" name="requestedLoanAmount" type="double" elementId="Event_start" />
+        <uipath:inputOutput id="loanPurpose" name="loanPurpose" type="string" elementId="Event_start" />
+        <uipath:inputOutput id="creditScore" name="creditScore" type="integer" elementId="Event_start" />
+        <uipath:inputOutput id="applicantEmail" name="applicantEmail" type="string" elementId="Event_start" />
+        <uipath:inputOutput id="error5" name="Error" type="jsonSchema" elementId="Activity_5UMPO7"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error6" name="Error" type="jsonSchema" elementId="Activity_Bw8LWO"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="emailSubject2" name="EmailSubject" type="string" elementId="Activity_Bw8LWO" />
+        <uipath:inputOutput id="emailBody2" name="EmailBody" type="string" elementId="Activity_Bw8LWO" />
+        <uipath:inputOutput id="error7" name="Error" type="jsonSchema" elementId="Activity_dOSree"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+      </uipath:variables>
+      <uipath:bindings version="v1">
+        <uipath:binding id="b4fsA6u8F" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="Application Analysis Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="bffMbFOKP" name="name" type="string" default="Application Analysis Agent" resource="process" resourceSubType="Agent" resourceKey="Application Analysis Agent" propertyAttribute="name" />
+        <uipath:binding id="br7jxCyWZ" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="Risk Assessment Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="b3GQhsi8g" name="name" type="string" default="Risk Assessment Agent" resource="process" resourceSubType="Agent" resourceKey="Risk Assessment Agent" propertyAttribute="name" />
+        <uipath:binding id="bJk1sPfvM" name="folderPath" type="string" resource="app" resourceKey="Loan Approval Action App" propertyAttribute="folderPath" />
+        <uipath:binding id="bdq6wcjIz" name="name" type="string" default="Loan Approval Action App" resource="app" resourceKey="Loan Approval Action App" propertyAttribute="name" />
+        <uipath:binding id="bTV1gjHMZ" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="Email Generation Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="bCq6zkqmt" name="name" type="string" default="Email Generation Agent" resource="process" resourceSubType="Agent" resourceKey="Email Generation Agent" propertyAttribute="name" />
+        <uipath:binding id="bpJiri4X2" name="folderPath" type="string" resource="process" resourceKey="Send Email" propertyAttribute="folderPath" />
+        <uipath:binding id="bAiFzvtGz" name="name" type="string" default="Send Email" resource="process" resourceKey="Send Email" propertyAttribute="name" />
+        <uipath:binding id="bfJVvL2B9" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="Rejection Email Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="be8bXiU4e" name="name" type="string" default="Rejection Email Agent" resource="process" resourceSubType="Agent" resourceKey="Rejection Email Agent" propertyAttribute="name" />
+        <uipath:binding id="bRWQLOU5V" name="folderPath" type="string" resource="process" resourceKey="Send Reject Email" propertyAttribute="folderPath" />
+        <uipath:binding id="bvpQzeLnH" name="name" type="string" default="Send Reject Email" resource="process" resourceKey="Send Reject Email" propertyAttribute="name" />
+      </uipath:bindings>
+      <uipath:migrationVersion version="21" />
+      <uipath:intsvcActivityConfig version="v2" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Event_start" name="Loan Application">
+      <bpmn:extensionElements>
+        <uipath:entryPointId value="8418f270-0f0d-426c-9d8b-6c1561532f93" />
+        <uipath:mapping version="v1">
+          <uipath:type value="BPMN.Variables" version="v1" />
+          <uipath:output name="applicantName" type="string" source="=vars.vvkEQK5pd" var="applicantName" />
+          <uipath:output name="age" type="integer" source="=vars.vYyDPhnmR" var="age" />
+          <uipath:output name="employmentType" type="string" source="=vars.vaoVo9BsY" var="employmentType" />
+          <uipath:output name="monthlyIncome" type="integer" source="=vars.vhZavzrid" var="monthlyIncome" />
+          <uipath:output name="requestedLoanAmount" type="double" source="=vars.vPrsN4mUJ" var="requestedLoanAmount" />
+          <uipath:output name="loanPurpose" type="string" source="=vars.vPrI8lnth" var="loanPurpose" />
+          <uipath:output name="creditScore" type="integer" source="=vars.vsoDG902A" var="creditScore" />
+          <uipath:output name="applicantEmail" type="string" source="=vars.va2iq8zD6" var="applicantEmail" />
+        </uipath:mapping>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>edge_1PzH2s</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Activity_5UMPO7" name="Send Email">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">rpa</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bAiFzvtGz" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bpJiri4X2" />
+            <uipath:input name="_label" type="string" value="Send Email" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"emailBody":{"type":"string"},"emailSubject":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"emailBody":"=js:vars.emailBody","emailSubject":"=js:vars.emailSubject"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error5" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_zOmrNC</bpmn:incoming>
+      <bpmn:outgoing>edge_Ox2r0A</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_BMWMKm" name="End ">
+      <bpmn:incoming>edge_Ox2r0A</bpmn:incoming>
+      <bpmn:incoming>edge_3siG7K</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_w7IWg7" name="Risk Assessment Agent">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b3GQhsi8g" />
+            <uipath:input name="folderPath" type="string" value="=bindings.br7jxCyWZ" />
+            <uipath:input name="_label" type="string" value="Risk Assessment Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"applicantName":{"type":"string"},"age":{"type":"number"},"employmentType":{"type":"string"},"monthlyIncome":{"type":"number"},"requestedLoanAmount":{"type":"number"},"loanPurpose":{"type":"string"},"creditScore":{"type":"number"},"isComplete":{"type":"boolean"},"missingFields":{"type":"string"},"loanToIncomeMultiple":{"type":"number"},"employmentCategory":{"type":"string"},"flags":{"type":"string"},"analysisSummary":{"type":"string"}},"required":["applicantName","age","employmentType","monthlyIncome","requestedLoanAmount","loanPurpose","creditScore","isComplete","missingFields","loanToIncomeMultiple","employmentCategory","flags","analysisSummary"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"applicantName":"=js:vars.applicantName","age":"=js:vars.age","employmentType":"=js:vars.employmentType","monthlyIncome":"=js:vars.monthlyIncome","requestedLoanAmount":"=js:vars.requestedLoanAmount","loanPurpose":"=js:vars.loanPurpose","creditScore":"=js:vars.creditScore","isComplete":"=js:vars.isComplete","missingFields":"=js:vars.missingFields","loanToIncomeMultiple":"=js:vars.loanToIncomeMultiple","employmentCategory":"=js:vars.employmentCategory","flags":"=js:vars.flags","analysisSummary":"=js:vars.analysisSummary"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error2" />
+          <uipath:output name="creditScoreLevel" type="string" description="Credit criterion level: Low, Medium, High, or Critical, based only on the source-of-truth credit score ranges." source="=creditScoreLevel" var="creditScoreLevel" />
+          <uipath:output name="employmentLevel" type="string" description="Employment criterion level: Low, Medium, High, or Critical, based only on the source-of-truth employment categories." source="=employmentLevel" var="employmentLevel" />
+          <uipath:output name="loanToIncomeLevel" type="string" description="Loan-to-income criterion level: Low, Medium, High, or Critical, based only on the source-of-truth multiple ranges." source="=loanToIncomeLevel" var="loanToIncomeLevel" />
+          <uipath:output name="riskLevel" type="string" description="Overall recommendation level: Low, Medium, High, or Critical. This is not a final lending decision." source="=riskLevel" var="riskLevel" />
+          <uipath:output name="riskScore" type="number" description="Average of the three criterion points, where Low=1, Medium=2, High=3, and Critical=4, rounded to 1 decimal; valid range is 1.0 to 4.0." source="=riskScore" var="riskScore" />
+          <uipath:output name="recommendedAction" type="string" description="Action mapped from the overall risk level, or Request missing information when isComplete is false. A human manager makes the final decision." source="=recommendedAction" var="recommendedAction" />
+          <uipath:output name="riskReasons" type="string" description="Simple-language explanation of the top three factors driving the level, quoting actual supplied values and matched criterion levels." source="=riskReasons" var="riskReasons" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_L68lxG</bpmn:incoming>
+      <bpmn:outgoing>edge_lhEvMW</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_loUxyw" name="Email Generation Agent">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bCq6zkqmt" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bTV1gjHMZ" />
+            <uipath:input name="_label" type="string" value="Email Generation Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"applicantName":{"type":"string"},"requestedLoanAmount":{"type":"number"},"loanPurpose":{"type":"string"},"riskLevel":{"type":"string"},"managerDecision":{"type":"string"},"managerComments":{"type":"string"}},"required":["applicantName","requestedLoanAmount","loanPurpose","riskLevel","managerDecision","managerComments"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"applicantName":"=js:vars.applicantName","requestedLoanAmount":"=js:vars.requestedLoanAmount","loanPurpose":"=js:vars.loanPurpose","riskLevel":"=js:vars.riskLevel","managerDecision":"=js:vars.managerDecision","managerComments":"=js:vars.managerComments"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error4" />
+          <uipath:output name="emailSubject" type="string" description="Short plain-text subject that mentions the loan decision, such as Loan Decision: Approved or Loan Decision: Rejected." source="=emailSubject" var="emailSubject" />
+          <uipath:output name="emailBody" type="string" description="Professional, polite, clear, empathetic plain-text email to the applicant, under 180 words, signed Loan Processing Team." source="=emailBody" var="emailBody" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_N5bsKK</bpmn:incoming>
+      <bpmn:outgoing>edge_zOmrNC</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_3UzuPI" name="Application Analysis Agent">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bffMbFOKP" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b4fsA6u8F" />
+            <uipath:input name="_label" type="string" value="Application Analysis Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"applicantName":{"type":"string"},"age":{"type":"number"},"employmentType":{"type":"string"},"monthlyIncome":{"type":"number"},"requestedLoanAmount":{"type":"number"},"loanPurpose":{"type":"string"},"creditScore":{"type":"number"}},"required":["applicantName","age","employmentType","monthlyIncome","requestedLoanAmount","loanPurpose","creditScore"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"applicantName":"=js:vars.applicantName","age":"=js:vars.age","employmentType":"=js:vars.employmentType","monthlyIncome":"=js:vars.monthlyIncome","requestedLoanAmount":"=js:vars.requestedLoanAmount","loanPurpose":"=js:vars.loanPurpose","creditScore":"=js:vars.creditScore"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error" />
+          <uipath:output name="isComplete" type="boolean" description="True only when every required input is present and valid; otherwise false." source="=isComplete" var="isComplete" />
+          <uipath:output name="missingFields" type="string" description="Semicolon-separated list of missing or invalid fields and the factual problem for each; empty string when there are none." source="=missingFields" var="missingFields" />
+          <uipath:output name="loanToIncomeMultiple" type="number" description="Requested loan amount divided by monthly income multiplied by 12, rounded to 2 decimals; use -1 when the ratio is not computable." source="=loanToIncomeMultiple" var="loanToIncomeMultiple" />
+          <uipath:output name="employmentCategory" type="string" description="Mapped employment category: Stable, Moderately Stable, Unstable, or No Stable Income; empty string when employment type is missing or unrecognized." source="=employmentCategory" var="employmentCategory" />
+          <uipath:output name="flags" type="string" description="Semicolon-separated factual flags that apply; empty string when there are none." source="=flags" var="flags" />
+          <uipath:output name="analysisSummary" type="string" description="Neutral factual summary in 2 to 3 sentences. Do not state a risk level or approval decision." source="=analysisSummary" var="analysisSummary" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_1PzH2s</bpmn:incoming>
+      <bpmn:outgoing>edge_L68lxG</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Activity_huyC3U" name="Loan Approval Action App(Manager)">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">action</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Actions.HITL" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bdq6wcjIz" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bJk1sPfvM" />
+            <uipath:input name="_label" type="string" value="Loan Approval Action App" />
+            <uipath:input name="taskTitle" type="string" value="Loan Application Review" required="true" />
+            <uipath:input name="assignmentCriteria" type="string" value="SingleUser" />
+            <uipath:input name="recipient" type="json" />
+            <uipath:input name="customAssignees" type="string" />
+            <uipath:input name="priority" type="string" value="Medium" />
+            <uipath:input name="labels" type="string" />
+            <uipath:input name="actionCatalogName" type="string" />
+            <uipath:input name="actionCatalogFolderPath" type="string" />
+            <uipath:input name="enableActionableNotifications" type="boolean" value="false" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"applicantName":{"type":"string"},"requestedLoanAmount":{"type":"number"},"loanPurpose":{"type":"string"},"creditScore":{"type":"number"},"riskLevel":{"type":"string"},"recommendedAction":{"type":"string"},"riskReasons":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="HitlTaskArguments" type="json" target="bodyField"><![CDATA[{"applicantName":"=js:vars.applicantName","requestedLoanAmount":"=js:vars.requestedLoanAmount","loanPurpose":"=js:vars.loanPurpose","creditScore":"=js:vars.creditScore","riskLevel":"=js:vars.riskLevel","recommendedAction":"=js:vars.recommendedAction","riskReasons":"=js:vars.riskReasons"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error3" />
+          <uipath:output name="managerDecision" type="string" source="=managerDecision" var="managerDecision" />
+          <uipath:output name="managerComments" type="string" source="=managerComments" var="managerComments" />
+          <uipath:output name="Action" type="string" source="=Action" var="action" options="[{&#34;value&#34;:&#34;approve&#34;,&#34;label&#34;:&#34;approve&#34;},{&#34;value&#34;:&#34;reject&#34;,&#34;label&#34;:&#34;reject&#34;}]" />
+          <uipath:output name="hitlTask" type="jsonSchema" source="=hitlTask" var="hitlTask" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_lhEvMW</bpmn:incoming>
+      <bpmn:outgoing>edge_N5bsKK</bpmn:outgoing>
+      <bpmn:outgoing>edge_xPjoIw</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Activity_dOSree" name="Send Reject Email">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">rpa</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bvpQzeLnH" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bRWQLOU5V" />
+            <uipath:input name="_label" type="string" value="Send Reject Email" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"emailSubject":{"type":"string"},"emailBody":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"emailSubject":"=js:vars.emailSubject2","emailBody":"=js:vars.emailBody2"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error7" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_snIy9g</bpmn:incoming>
+      <bpmn:outgoing>edge_3siG7K</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_Bw8LWO" name="Rejection Email Agent">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.be8bXiU4e" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bfJVvL2B9" />
+            <uipath:input name="_label" type="string" value="Rejection Email Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"applicantName":{"type":"string"},"requestedLoanAmount":{"type":"number"},"loanPurpose":{"type":"string"},"riskLevel":{"type":"string"},"managerDecision":{"type":"string"},"managerComments":{"type":"string"}},"required":["applicantName"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"applicantName":"=js:vars.applicantName","requestedLoanAmount":"=js:vars.requestedLoanAmount","loanPurpose":"=js:vars.loanPurpose","riskLevel":"=js:vars.riskLevel","managerDecision":"=js:vars.managerDecision","managerComments":"=js:vars.managerComments"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error6" />
+          <uipath:output name="EmailSubject" type="string" description="Concise, professional rejection-email subject. Include the application ID when it is available." source="=EmailSubject" var="emailSubject2" />
+          <uipath:output name="EmailBody" type="string" description="Complete concise, professional, respectful, and empathetic plain-text rejection email body addressed to the applicant." source="=EmailBody" var="emailBody2" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_xPjoIw</bpmn:incoming>
+      <bpmn:outgoing>edge_snIy9g</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="edge_L68lxG" sourceRef="Activity_3UzuPI" targetRef="Activity_w7IWg7" />
+    <bpmn:sequenceFlow id="edge_Ox2r0A" sourceRef="Activity_5UMPO7" targetRef="Event_BMWMKm" />
+    <bpmn:sequenceFlow id="edge_N5bsKK" name="Approve" sourceRef="Activity_huyC3U" targetRef="Activity_loUxyw">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.managerDecision == "approve"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_zOmrNC" sourceRef="Activity_loUxyw" targetRef="Activity_5UMPO7" />
+    <bpmn:sequenceFlow id="edge_3siG7K" sourceRef="Activity_dOSree" targetRef="Event_BMWMKm" />
+    <bpmn:sequenceFlow id="edge_lhEvMW" sourceRef="Activity_w7IWg7" targetRef="Activity_huyC3U" />
+    <bpmn:sequenceFlow id="edge_1PzH2s" sourceRef="Event_start" targetRef="Activity_3UzuPI" />
+    <bpmn:sequenceFlow id="edge_snIy9g" sourceRef="Activity_Bw8LWO" targetRef="Activity_dOSree" />
+    <bpmn:sequenceFlow id="edge_xPjoIw" name="Reject" sourceRef="Activity_huyC3U" targetRef="Activity_Bw8LWO">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.managerDecision == "reject"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="S_Event_start" bpmnElement="Event_start">
+        <dc:Bounds x="110" y="286" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="110" y="327" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_L68lxG" bpmnElement="edge_L68lxG">
+        <di:waypoint x="354" y="304" />
+        <di:waypoint x="462" y="304" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Ox2r0A" bpmnElement="edge_Ox2r0A">
+        <di:waypoint x="1250" y="144" />
+        <di:waypoint x="1360" y="144" />
+        <di:waypoint x="1360" y="304" />
+        <di:waypoint x="1470" y="304" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_N5bsKK" bpmnElement="edge_N5bsKK">
+        <di:waypoint x="770" y="304" />
+        <di:waypoint x="824" y="304" />
+        <di:waypoint x="824" y="144" />
+        <di:waypoint x="878" y="144" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_zOmrNC" bpmnElement="edge_zOmrNC">
+        <di:waypoint x="978" y="144" />
+        <di:waypoint x="1150" y="144" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_5UMPO7" bpmnElement="Activity_5UMPO7">
+        <dc:Bounds x="1150" y="104" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1150" y="189" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_3siG7K" bpmnElement="edge_3siG7K">
+        <di:waypoint x="1250" y="432" />
+        <di:waypoint x="1360" y="432" />
+        <di:waypoint x="1360" y="304" />
+        <di:waypoint x="1470" y="304" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_lhEvMW" bpmnElement="edge_lhEvMW">
+        <di:waypoint x="562" y="304" />
+        <di:waypoint x="670" y="304" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_w7IWg7" bpmnElement="Activity_w7IWg7">
+        <dc:Bounds x="462" y="264" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="462" y="349" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_1PzH2s" bpmnElement="edge_1PzH2s">
+        <di:waypoint x="146" y="304" />
+        <di:waypoint x="254" y="304" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_snIy9g" bpmnElement="edge_snIy9g">
+        <di:waypoint x="978" y="432" />
+        <di:waypoint x="1150" y="432" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Event_BMWMKm" bpmnElement="Event_BMWMKm">
+        <dc:Bounds x="1470" y="286" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1470" y="327" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_loUxyw" bpmnElement="Activity_loUxyw">
+        <dc:Bounds x="878" y="104" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="878" y="189" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_3UzuPI" bpmnElement="Activity_3UzuPI">
+        <dc:Bounds x="254" y="264" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="254" y="349" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_huyC3U" bpmnElement="Activity_huyC3U">
+        <dc:Bounds x="670" y="264" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="670" y="349" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_dOSree" bpmnElement="Activity_dOSree">
+        <dc:Bounds x="1150" y="392" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1150" y="477" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Bw8LWO" bpmnElement="Activity_Bw8LWO">
+        <dc:Bounds x="878" y="392" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="878" y="477" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_xPjoIw" bpmnElement="edge_xPjoIw">
+        <di:waypoint x="770" y="304" />
+        <di:waypoint x="824" y="304" />
+        <di:waypoint x="824" y="432" />
+        <di:waypoint x="878" y="432" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

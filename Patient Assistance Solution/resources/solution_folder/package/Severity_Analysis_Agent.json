@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Severity Analysis Agent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "7d60187a-18a2-4e17-90e4-6b9d412a85aa",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Severity Analysis Agent",
+      "description": null
+    },
+    "locks": [],
+    "key": "e057055d-ae58-4396-ac6d-9f55f0442133"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Loan Risk Criteria Bucket",
+    "kind": "bucket",
+    "type": "orchestratorBucket",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Orchestrator",
+      "name": "Loan Risk Criteria Bucket",
+      "description": "Stores the Excel loan and risk criteria dataset used by the Risk Assessment Agent for context grounding.",
+      "options": null,
+      "tags": []
+    },
+    "locks": [],
+    "key": "c3410147-78bb-4a4a-880a-065b22b16546"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Doctor Approval App",
+    "kind": "app",
+    "type": "workflow Action",
+    "apiVersion": "apps.uipath.com/v1",
+    "projectKey": "cc22feb3-7dd8-4dd4-9daf-809d7ff2b05e",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "name": "Doctor Approval App",
+        "kind": "appVersion"
+      },
+      {
+        "name": "Doctor Approval App",
+        "kind": "process"
+      }
+    ],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "Doctor Approval App",
+      "description": null,
+      "type": "workflow Action",
+      "version": null,
+      "appSystemName": null,
+      "appVersionRef": {
+        "key": "f6fab123-40a6-4fa9-a6e6-0b610d4de508"
+      },
+      "codeBehindProcess": {
+        "key": "99f5a266-bcb1-4daf-8d9a-86ca2b5b63bb"
+      },
+      "actionSchema": null,
+      "manualActivationActions": null
+    },
+    "locks": [],
+    "key": "27d722de-beb6-4688-b7c3-808a424c2d53"
+  }
+}

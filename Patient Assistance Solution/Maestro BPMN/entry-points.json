@@ -1,0 +1,46 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/Process.bpmn#Event_start",
+      "uniqueId": "095e87a4-15da-4952-aec6-79df85317b73",
+      "type": "ProcessOrchestration",
+      "input": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "Gender": {
+            "type": "string",
+            "title": "Gender"
+          },
+          "Age": {
+            "type": "integer",
+            "title": "Age"
+          },
+          "Symptoms": {
+            "type": "string",
+            "title": "Symptoms"
+          },
+          "Symptoms_Duration": {
+            "type": "string",
+            "title": "Symptoms_Duration"
+          },
+          "Email": {
+            "type": "string",
+            "title": "Email"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {}
+      },
+      "displayName": "Start event"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "uniqueId": "419dd7cb-7882-4ad6-85e0-0ea640d19c48",
+      "type": "agent",
+      "input": {
+        "type": "object",
+        "properties": {
+          "applicantName": {
+            "type": "string",
+            "description": "Applicant's name for the salutation. Use exactly as supplied; do not invent or alter the identity."
+          },
+          "requestedLoanAmount": {
+            "type": "number",
+            "description": "Requested loan amount in the supplied monetary units. Mention it in the applicant email without inventing currency, formatting, or additional amounts."
+          },
+          "loanPurpose": {
+            "type": "string",
+            "description": "Stated purpose of the requested loan. Mention it in the applicant email using only the supplied information."
+          },
+          "riskLevel": {
+            "type": "string",
+            "description": "Internal risk level. Internal use only; never disclose it or use it as applicant-facing wording."
+          },
+          "managerDecision": {
+            "type": "string",
+            "description": "Manager's final decision. Expected values are Approved or Rejected."
+          },
+          "managerComments": {
+            "type": "string",
+            "description": "Manager comments. Use only comments that are clearly suitable for an applicant; ignore internal, sensitive, confidential, or assessment-related content."
+          }
+        },
+        "title": "Loan Decision Email Inputs",
+        "required": [
+          "applicantName",
+          "requestedLoanAmount",
+          "loanPurpose",
+          "riskLevel",
+          "managerDecision",
+          "managerComments"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "emailSubject": {
+            "type": "string",
+            "description": "Short plain-text subject that mentions the loan decision, such as Loan Decision: Approved or Loan Decision: Rejected."
+          },
+          "emailBody": {
+            "type": "string",
+            "description": "Professional, polite, clear, empathetic plain-text email to the applicant, under 180 words, signed Loan Processing Team."
+          }
+        },
+        "required": [
+          "emailSubject",
+          "emailBody"
+        ]
+      }
+    }
+  ]
+}

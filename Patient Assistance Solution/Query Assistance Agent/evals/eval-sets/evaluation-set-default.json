@@ -1,0 +1,53 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "eec62c19-b2f4-424a-9cb2-4d457fd55090",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "evaluatorRefs": [
+    "fcf0086d-547f-4652-998b-fae5d991ce2c"
+  ],
+  "evaluations": [
+    {
+      "id": "b69b507a-fb3e-4450-81f2-2f63ecc369cf",
+      "name": "Debug Run 9/23/2026, 10:40:38 PM",
+      "inputs": {
+        "patientName": "Marisol Nguyen",
+        "patientAge": 42,
+        "patientGender": "female",
+        "symptoms": "Intermittent lower back stiffness and a dull ache after sitting for long periods; occasional tingling in the left thigh.",
+        "symptomDuration": "about 3 weeks",
+        "email": "marisol.nguyen42@example.com"
+      },
+      "expectedOutput": {
+        "patientInformation": {
+          "name": "Marisol Nguyen",
+          "age": 42,
+          "gender": "female",
+          "email": "marisol.nguyen42@example.com"
+        },
+        "reportedSymptoms": [
+          "Intermittent lower back stiffness",
+          "Dull ache after sitting for long periods",
+          "Occasional tingling in the left thigh"
+        ],
+        "symptomDuration": "about 3 weeks",
+        "generalObservations": "Reported symptoms involve intermittent lower back stiffness, a dull ache after prolonged sitting, and occasional left-thigh tingling for about 3 weeks. No additional clinical history, severity, associated symptoms, or other context was supplied."
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "eec62c19-b2f4-424a-9cb2-4d457fd55090",
+      "createdAt": "2026-09-23T17:10:38.436Z",
+      "updatedAt": "2026-09-23T17:10:38.436Z",
+      "source": "firstSuccessfulRun"
+    }
+  ],
+  "modelSettings": [],
+  "createdAt": "2026-09-23T16:42:22.226Z",
+  "updatedAt": "2026-09-23T17:10:38.436Z",
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false
+}

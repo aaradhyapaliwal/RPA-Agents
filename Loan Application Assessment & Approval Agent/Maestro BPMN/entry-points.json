@@ -1,0 +1,59 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/Process.bpmn#Event_start",
+      "uniqueId": "8418f270-0f0d-426c-9d8b-6c1561532f93",
+      "type": "ProcessOrchestration",
+      "input": {
+        "type": "object",
+        "properties": {
+          "applicantName": {
+            "type": "string",
+            "title": "applicantName"
+          },
+          "age": {
+            "type": "integer",
+            "title": "age",
+            "default": "0"
+          },
+          "employmentType": {
+            "type": "string",
+            "title": "employmentType"
+          },
+          "monthlyIncome": {
+            "type": "integer",
+            "title": "monthlyIncome",
+            "default": "0"
+          },
+          "requestedLoanAmount": {
+            "type": "number",
+            "format": "double",
+            "title": "requestedLoanAmount",
+            "default": "0"
+          },
+          "loanPurpose": {
+            "type": "string",
+            "title": "loanPurpose"
+          },
+          "creditScore": {
+            "type": "integer",
+            "title": "creditScore",
+            "default": "0"
+          },
+          "applicantEmail": {
+            "type": "string",
+            "title": "applicantEmail"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {}
+      },
+      "displayName": "Loan Application"
+    }
+  ]
+}

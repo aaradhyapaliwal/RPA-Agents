@@ -1,0 +1,64 @@
+{
+  "version": "3.0.0.0",
+  "bundleHash": "sTrpjAEhXlRGrr8vVvScwZejuqz2MpgeQnHqKNWl2j4",
+  "addedAssemblyNames": [],
+  "discardedAssemblyNames": [],
+  "discardedAssemblyReplacements": {},
+  "assembliesJitInfo": {
+    "Studio.Generated.TypedDataTable1": {
+      "createdAt": "2026-09-22T17:16:30.6340962+00:00",
+      "providerName": "TypedDataTable",
+      "rootNamespace": "System.Data",
+      "typeNames": [
+        "DataTable1",
+        "DataColumnCollection1",
+        "DataRow1",
+        "DataRowCollection1"
+      ]
+    },
+    "Studio.Generated.TypedDataRow2": {
+      "createdAt": "2026-09-22T17:16:57.474851+00:00",
+      "providerName": "TypedDataTable",
+      "rootNamespace": "System.Data",
+      "typeNames": [
+        "DataTable2",
+        "DataColumnCollection2",
+        "DataRow2",
+        "DataRowCollection2"
+      ]
+    },
+    "Studio.Generated.TypedDataRow3": {
+      "createdAt": "2026-09-22T17:42:10.6543896+00:00",
+      "providerName": "TypedDataTable",
+      "rootNamespace": "System.Data",
+      "typeNames": [
+        "DataTable3",
+        "DataColumnCollection3",
+        "DataRow3",
+        "DataRowCollection3"
+      ]
+    },
+    "Studio.Generated.TypedDataTable4": {
+      "createdAt": "2026-09-22T17:42:20.5419739+00:00",
+      "providerName": "TypedDataTable",
+      "rootNamespace": "System.Data",
+      "typeNames": [
+        "DataTable4",
+        "DataColumnCollection4",
+        "DataRow4",
+        "DataRowCollection4"
+      ]
+    },
+    "Studio.Generated.TypedDataTable5": {
+      "createdAt": "2026-09-22T17:42:46.9470837+00:00",
+      "providerName": "TypedDataTable",
+      "rootNamespace": "System.Data",
+      "typeNames": [
+        "DataTable5",
+        "DataColumnCollection5",
+        "DataRow5",
+        "DataRowCollection5"
+      ]
+    }
+  }
+}

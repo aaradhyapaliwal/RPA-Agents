@@ -1,0 +1,38 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Loan Risk Criteria Index",
+    "kind": "index",
+    "apiVersion": "ecs.uipath.com/v2",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "name": "Loan Risk Criteria Bucket",
+        "kind": "Bucket"
+      }
+    ],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "Loan Risk Criteria Index",
+      "description": "Searchable index of the loan risk criteria Excel file, used by the Risk Assessment Agent to determine risk level and recommended action",
+      "storageBucketReference": {
+        "name": "Loan Risk Criteria Bucket",
+        "key": "c3410147-78bb-4a4a-880a-065b22b16546",
+        "folderKey": "6cb5e926-c043-4096-88ae-2af05db1ef82"
+      },
+      "fileNameGlob": "All",
+      "dataSourceType": "StorageBucket",
+      "includeSubfolders": true,
+      "ingestionType": "Advanced",
+      "encrypted": false
+    },
+    "locks": [],
+    "key": "d4612293-2aba-49bd-8827-08df1fbab559"
+  }
+}

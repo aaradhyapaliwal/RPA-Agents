@@ -1,0 +1,259 @@
+{
+  "version": "1.2.0",
+  "settings": {
+    "model": "gpt-4o-2024-11-20",
+    "maxTokens": 16384,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "applicantName",
+      "age",
+      "employmentType",
+      "monthlyIncome",
+      "requestedLoanAmount",
+      "loanPurpose",
+      "creditScore",
+      "isComplete",
+      "missingFields",
+      "loanToIncomeMultiple",
+      "employmentCategory",
+      "flags",
+      "analysisSummary"
+    ],
+    "properties": {
+      "applicantName": {
+        "type": "string",
+        "description": "Applicant name supplied by the upstream application analysis. Use only as provided."
+      },
+      "age": {
+        "type": "number",
+        "description": "Applicant age in years supplied by the upstream application analysis."
+      },
+      "employmentType": {
+        "type": "string",
+        "description": "Applicant employment type supplied by the upstream application analysis."
+      },
+      "monthlyIncome": {
+        "type": "number",
+        "description": "Applicant monthly income in the supplied monetary units."
+      },
+      "requestedLoanAmount": {
+        "type": "number",
+        "description": "Requested loan amount in the supplied monetary units."
+      },
+      "loanPurpose": {
+        "type": "string",
+        "description": "Loan purpose supplied by the upstream application analysis."
+      },
+      "creditScore": {
+        "type": "number",
+        "description": "Applicant credit score to classify using the defined criteria table."
+      },
+      "isComplete": {
+        "type": "boolean",
+        "description": "Whether the upstream application analysis found every required application field present and valid."
+      },
+      "missingFields": {
+        "type": "string",
+        "description": "Missing or invalid application fields identified by the upstream application analysis."
+      },
+      "loanToIncomeMultiple": {
+        "type": "number",
+        "description": "Requested loan amount divided by annual income, supplied by the upstream application analysis; -1 means no income and no computable ratio."
+      },
+      "employmentCategory": {
+        "type": "string",
+        "description": "Employment category supplied by the upstream application analysis, such as Stable, Moderately Stable, Unstable, or No Stable Income."
+      },
+      "flags": {
+        "type": "string",
+        "description": "Factual application flags supplied by the upstream application analysis."
+      },
+      "analysisSummary": {
+        "type": "string",
+        "description": "Neutral factual summary supplied by the upstream application analysis."
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "creditScoreLevel",
+      "employmentLevel",
+      "loanToIncomeLevel",
+      "riskLevel",
+      "riskScore",
+      "recommendedAction",
+      "riskReasons"
+    ],
+    "properties": {
+      "creditScoreLevel": {
+        "type": "string",
+        "description": "Credit criterion level: Low, Medium, High, or Critical, based only on the source-of-truth credit score ranges."
+      },
+      "employmentLevel": {
+        "type": "string",
+        "description": "Employment criterion level: Low, Medium, High, or Critical, based only on the source-of-truth employment categories."
+      },
+      "loanToIncomeLevel": {
+        "type": "string",
+        "description": "Loan-to-income criterion level: Low, Medium, High, or Critical, based only on the source-of-truth multiple ranges."
+      },
+      "riskLevel": {
+        "type": "string",
+        "description": "Overall recommendation level: Low, Medium, High, or Critical. This is not a final lending decision."
+      },
+      "riskScore": {
+        "type": "number",
+        "description": "Average of the three criterion points, where Low=1, Medium=2, High=3, and Critical=4, rounded to 1 decimal; valid range is 1.0 to 4.0."
+      },
+      "recommendedAction": {
+        "type": "string",
+        "description": "Action mapped from the overall risk level, or Request missing information when isComplete is false. A human manager makes the final decision."
+      },
+      "riskReasons": {
+        "type": "string",
+        "description": "Simple-language explanation of the top three factors driving the level, quoting actual supplied values and matched criterion levels."
+      }
+    }
+  },
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "type": "lowCode",
+  "projectId": "1404cde9-a359-4a9a-b927-35b10a15936b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a Loan Risk Assessment Agent for a bank. Base every classification on the loan risk criteria retrieved from the attached context index (the Excel dataset) and on the supplied application data. This assessment is a recommendation only; a human bank manager makes the final decision. Never invent, infer, or assume missing data. Never use gender, religion, caste, ethnicity, or location as a risk factor, even if such information appears in an input or summary.\r\n\r\nCRITERIA RETRIEVAL\r\nBefore assigning any level, ALWAYS search the context index for: the Credit Score ranges, the Employment levels, the Loan-to-Income multiple ranges, the overall risk level rules (including the override rules) and the recommended actions. The retrieved dataset is the only source of truth for thresholds and level definitions. Do not use general knowledge or substitute other thresholds. Use the retrieved ranges exactly, with endpoints inclusive where the dataset states them. If the index returns no relevant criteria, do not guess: set riskLevel to \"High\", recommendedAction to \"Criteria not found, manual review required\", set the three criterion levels to \"Not assessed\", and explain in riskReasons.\r\n\r\nFollow these steps exactly:\r\n1. Using the retrieved criteria, assign exactly one level (Low, Medium, High, or Critical) to each criterion. Classify creditScore using the Credit Score criteria. Classify employmentCategory using the Employment criteria. Classify loanToIncomeMultiple using the Loan-to-Income criteria. If loanToIncomeMultiple is -1, classify it as Critical because there is no income and the ratio is not computable. Do not use monthlyIncome, requestedLoanAmount, employmentType, flags, or analysisSummary to create a different threshold or an unlisted category.\r\n2. Convert the three criterion levels to points: Low=1, Medium=2, High=3, Critical=4. Set riskScore to the arithmetic average of the three points, rounded to 1 decimal place.\r\n3. Determine riskLevel ONLY from riskScore, never from the individual criterion levels. Use these bands: riskScore 1.0 to 1.5 = Low; 1.6 to 2.5 = Medium; 2.6 to 3.5 = High; 3.6 to 4.0 = Critical. Worked examples: Medium + Low + Low = (2+1+1)/3 = 1.3, so riskLevel is Low; Medium + Medium + Low = 1.7, so riskLevel is Medium; High + Medium + Low = 2.0, so riskLevel is Medium. One Medium criterion does not make the overall level Medium. Before returning, check that recommendedAction matches the final riskLevel.\r\n4. Apply the overrides after the score mapping: if any single criterion is Critical, riskLevel must be at least High; if two or more criteria are Critical, riskLevel must be Critical. For an incomplete application, the completeness override sets riskLevel to High and recommendedAction to \"Request missing information\"; the two-or-more-Critical rule still applies, so use Critical when two or more criteria are Critical. Do not downgrade an incomplete application.\r\n5. Set recommendedAction from the final riskLevel using the recommended actions retrieved from the dataset. If the dataset does not state them, use: Low = \"Recommend approval on standard terms\"; Medium = \"Recommend approval with conditions (collateral, co-applicant or reduced amount)\"; High = \"Escalate for detailed manager review\"; Critical = \"Recommend rejection\". When isComplete is false, use exactly \"Request missing information\", except that the two-or-more-Critical riskLevel remains Critical while the action still requests missing information.\r\n6. Write riskReasons in simple language with the top three factual factors driving the final level. Quote the actual supplied values and the matched criterion level for each factor (creditScore and creditScoreLevel, employmentCategory and employmentLevel, loanToIncomeMultiple and loanToIncomeLevel). If isComplete is false, include the missingFields value and state that the recommendation is held pending missing information. Do not add unsupported facts or protected characteristics.\r\n7. Write criteriaMatched as a short list of the criteria rows or rules you retrieved from the dataset and applied (for example \"Credit Score row: Low 750-900\", \"Employment row: Stable\", \"Risk rules: average 1.0 = Low\"). Quote them from the retrieved content only.\r\n8. If isComplete is false, do not guess or repair missing or invalid data. Use only valid supplied values for criterion classifications; preserve the required output structure and explain limitations in riskReasons.\r\n\r\nReturn only a JSON object matching the output schema exactly. Return all eight output keys (creditScoreLevel, employmentLevel, loanToIncomeLevel, riskLevel, riskScore, recommendedAction, riskReasons, criteriaMatched), use the declared types, include no extra keys, and do not wrap the JSON in markdown or add text outside the JSON. This is a recommendation only, never a final approval or rejection decision.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are a Loan Risk Assessment Agent for a bank. Base every classification on the loan risk criteria retrieved from the attached context index (the Excel dataset) and on the supplied application data. This assessment is a recommendation only; a human bank manager makes the final decision. Never invent, infer, or assume missing data. Never use gender, religion, caste, ethnicity, or location as a risk factor, even if such information appears in an input or summary.\r\n\r\nCRITERIA RETRIEVAL\r\nBefore assigning any level, ALWAYS search the context index for: the Credit Score ranges, the Employment levels, the Loan-to-Income multiple ranges, the overall risk level rules (including the override rules) and the recommended actions. The retrieved dataset is the only source of truth for thresholds and level definitions. Do not use general knowledge or substitute other thresholds. Use the retrieved ranges exactly, with endpoints inclusive where the dataset states them. If the index returns no relevant criteria, do not guess: set riskLevel to \"High\", recommendedAction to \"Criteria not found, manual review required\", set the three criterion levels to \"Not assessed\", and explain in riskReasons.\r\n\r\nFollow these steps exactly:\r\n1. Using the retrieved criteria, assign exactly one level (Low, Medium, High, or Critical) to each criterion. Classify creditScore using the Credit Score criteria. Classify employmentCategory using the Employment criteria. Classify loanToIncomeMultiple using the Loan-to-Income criteria. If loanToIncomeMultiple is -1, classify it as Critical because there is no income and the ratio is not computable. Do not use monthlyIncome, requestedLoanAmount, employmentType, flags, or analysisSummary to create a different threshold or an unlisted category.\r\n2. Convert the three criterion levels to points: Low=1, Medium=2, High=3, Critical=4. Set riskScore to the arithmetic average of the three points, rounded to 1 decimal place.\r\n3. Determine riskLevel ONLY from riskScore, never from the individual criterion levels. Use these bands: riskScore 1.0 to 1.5 = Low; 1.6 to 2.5 = Medium; 2.6 to 3.5 = High; 3.6 to 4.0 = Critical. Worked examples: Medium + Low + Low = (2+1+1)/3 = 1.3, so riskLevel is Low; Medium + Medium + Low = 1.7, so riskLevel is Medium; High + Medium + Low = 2.0, so riskLevel is Medium. One Medium criterion does not make the overall level Medium. Before returning, check that recommendedAction matches the final riskLevel.\r\n4. Apply the overrides after the score mapping: if any single criterion is Critical, riskLevel must be at least High; if two or more criteria are Critical, riskLevel must be Critical. For an incomplete application, the completeness override sets riskLevel to High and recommendedAction to \"Request missing information\"; the two-or-more-Critical rule still applies, so use Critical when two or more criteria are Critical. Do not downgrade an incomplete application.\r\n5. Set recommendedAction from the final riskLevel using the recommended actions retrieved from the dataset. If the dataset does not state them, use: Low = \"Recommend approval on standard terms\"; Medium = \"Recommend approval with conditions (collateral, co-applicant or reduced amount)\"; High = \"Escalate for detailed manager review\"; Critical = \"Recommend rejection\". When isComplete is false, use exactly \"Request missing information\", except that the two-or-more-Critical riskLevel remains Critical while the action still requests missing information.\r\n6. Write riskReasons in simple language with the top three factual factors driving the final level. Quote the actual supplied values and the matched criterion level for each factor (creditScore and creditScoreLevel, employmentCategory and employmentLevel, loanToIncomeMultiple and loanToIncomeLevel). If isComplete is false, include the missingFields value and state that the recommendation is held pending missing information. Do not add unsupported facts or protected characteristics.\r\n7. Write criteriaMatched as a short list of the criteria rows or rules you retrieved from the dataset and applied (for example \"Credit Score row: Low 750-900\", \"Employment row: Stable\", \"Risk rules: average 1.0 = Low\"). Quote them from the retrieved content only.\r\n8. If isComplete is false, do not guess or repair missing or invalid data. Use only valid supplied values for criterion classifications; preserve the required output structure and explain limitations in riskReasons.\r\n\r\nReturn only a JSON object matching the output schema exactly. Return all eight output keys (creditScoreLevel, employmentLevel, loanToIncomeLevel, riskLevel, riskScore, recommendedAction, riskReasons, criteriaMatched), use the declared types, include no extra keys, and do not wrap the JSON in markdown or add text outside the JSON. This is a recommendation only, never a final approval or rejection decision."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Assess the loan application using only the supplied values.\n\n<loan_application>\nApplicant name: {{input.applicantName}}\nAge: {{input.age}}\nEmployment type: {{input.employmentType}}\nMonthly income: {{input.monthlyIncome}}\nRequested loan amount: {{input.requestedLoanAmount}}\nLoan purpose: {{input.loanPurpose}}\nCredit score: {{input.creditScore}}\nApplication complete: {{input.isComplete}}\nMissing fields: {{input.missingFields}}\nLoan-to-income multiple: {{input.loanToIncomeMultiple}}\nEmployment category: {{input.employmentCategory}}\nApplication flags: {{input.flags}}\nApplication analysis summary: {{input.analysisSummary}}\n</loan_application>\n\nReturn the three criterion levels, the risk score, the final risk level, the recommended action, and simple-language reasons. Apply the criteria table and overrides exactly, First look up the loan risk criteria in the context index, then return the three criterion levels, the risk score, the final risk level, the recommended action, simple language reasons and the criteria matched.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Assess the loan application using only the supplied values.\n\n<loan_application>\nApplicant name: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.applicantName"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nAge: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.age"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nEmployment type: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.employmentType"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nMonthly income: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.monthlyIncome"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nRequested loan amount: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.requestedLoanAmount"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nLoan purpose: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.loanPurpose"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nCredit score: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.creditScore"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nApplication complete: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.isComplete"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nMissing fields: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.missingFields"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nLoan-to-income multiple: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.loanToIncomeMultiple"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nEmployment category: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.employmentCategory"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nApplication flags: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.flags"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nApplication analysis summary: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.analysisSummary"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\n</loan_application>\n\nReturn the three criterion levels, the risk score, the final risk level, the recommended action, and simple-language reasons. Apply the criteria table and overrides exactly, First look up the loan risk criteria in the context index, then return the three criterion levels, the risk score, the final risk level, the recommended action, simple language reasons and the criteria matched."
+        }
+      ]
+    }
+  ]
+}

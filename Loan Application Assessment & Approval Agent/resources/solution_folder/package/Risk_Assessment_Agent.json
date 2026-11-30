@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Risk Assessment Agent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "2b8ea728-09a5-4329-b599-c69dd81dac28",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Risk Assessment Agent",
+      "description": null
+    },
+    "locks": [],
+    "key": "178a94fe-7108-441e-91eb-9e2a2a6e2a42"
+  }
+}

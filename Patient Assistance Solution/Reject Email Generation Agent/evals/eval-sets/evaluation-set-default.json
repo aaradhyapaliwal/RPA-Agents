@@ -1,0 +1,44 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "04f1ebc0-531d-4594-8a8e-3c2c75b177cc",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "timeoutMinutes": 20,
+  "evaluatorRefs": [
+    "6b5364d8-19bb-407b-83f6-4e9492201afe"
+  ],
+  "evaluations": [
+    {
+      "id": "cbe251a1-a3e0-4527-bc4b-9b0b5ab1a3d1",
+      "name": "Debug Run 9/29/2026, 10:17:52 PM",
+      "inputs": {
+        "name": "Marisol Vega",
+        "age": 42,
+        "gender": "Female",
+        "symptoms": "Persistent dry cough, sore throat, and mild fatigue",
+        "symptomsDuration": "10 days",
+        "severity": "Moderate",
+        "action": "Required supporting documentation was not provided."
+      },
+      "expectedOutput": {
+        "Email_Body": "Your form has been rejected.\n\nName: Marisol Vega\nAge: 42\nGender: Female\nSymptoms: Persistent dry cough, sore throat, and mild fatigue\nSymptoms Duration: 10 days\nSeverity: Moderate\nReason for Rejection: Required supporting documentation was not provided.\n\nBest regards,\nPatient Assistance System."
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "04f1ebc0-531d-4594-8a8e-3c2c75b177cc",
+      "createdAt": "2026-09-29T16:47:52.724Z",
+      "updatedAt": "2026-09-29T16:47:52.724Z",
+      "source": "firstSuccessfulRun"
+    }
+  ],
+  "modelSettings": [],
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false,
+  "createdAt": "2026-09-29T16:37:53.277Z",
+  "updatedAt": "2026-09-29T16:47:52.724Z",
+  "category": 1
+}

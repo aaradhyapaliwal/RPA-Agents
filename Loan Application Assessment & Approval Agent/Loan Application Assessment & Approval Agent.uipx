@@ -1,0 +1,48 @@
+{
+  "DocVersion": "1.0.0",
+  "StudioMinVersion": "2025.04.0",
+  "SolutionId": "005106b2-d45a-4a06-9a35-08df2082add9",
+  "Projects": [
+    {
+      "Type": "WebApp",
+      "ProjectRelativePath": "Loan Approval Action App/project.uiproj",
+      "Id": "b65f9f66-f69c-4ab2-8f86-36dd585bec41"
+    },
+    {
+      "Type": "Process",
+      "ProjectRelativePath": "Send Reject Email/project.uiproj",
+      "Id": "f15f5574-a88e-40f4-9777-fd0bd0f64ac4"
+    },
+    {
+      "Type": "ProcessOrchestration",
+      "ProjectRelativePath": "Maestro BPMN/project.uiproj",
+      "Id": "12aead8f-f2b6-47a7-94d0-2901493d37c5"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "Risk Assessment Agent/project.uiproj",
+      "Id": "2b8ea728-09a5-4329-b599-c69dd81dac28"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "Application Analysis Agent/project.uiproj",
+      "Id": "6d20e044-d4de-4876-9aa7-55364765294e"
+    },
+    {
+      "Type": "Process",
+      "ProjectRelativePath": "Send Email/project.uiproj",
+      "Id": "fe910d61-4cab-41dc-b8a1-3e377ea556bc"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "Email Generation Agent/project.uiproj",
+      "Id": "a7d40b2b-04bb-4844-b2e2-01ae66c66e0b"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "Rejection Email Agent/project.uiproj",
+      "Id": "666f4f57-cdf3-4c26-a118-1084dd091b35"
+    }
+  ],
+  "AutomationHubIdeaUrl": null
+}

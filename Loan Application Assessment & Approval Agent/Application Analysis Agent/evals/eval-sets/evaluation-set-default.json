@@ -1,0 +1,47 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "c2335094-7984-4889-a7e4-747972605cb0",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "evaluatorRefs": [
+    "7db6001b-2093-4c4b-85cf-982d8057eb5f"
+  ],
+  "evaluations": [
+    {
+      "id": "32f940e1-0f59-4796-a324-8349c2cdaf35",
+      "name": "Debug Run 10/4/2026, 9:45:28 PM",
+      "inputs": {
+        "applicantName": "Sophia Martinez",
+        "age": 34,
+        "employmentType": "Salaried",
+        "monthlyIncome": 4500,
+        "requestedLoanAmount": 120000,
+        "loanPurpose": "Home renovation",
+        "creditScore": 720
+      },
+      "expectedOutput": {
+        "isComplete": true,
+        "missingFields": "",
+        "loanToIncomeMultiple": 2.22,
+        "employmentCategory": "Stable",
+        "flags": "",
+        "analysisSummary": "All inputs are valid. The loan-to-income multiple is 2.22, and the employment category is Stable. No additional factual flags apply."
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "c2335094-7984-4889-a7e4-747972605cb0",
+      "createdAt": "2026-10-04T16:15:28.856Z",
+      "updatedAt": "2026-10-04T16:15:28.856Z",
+      "source": "firstSuccessfulRun"
+    }
+  ],
+  "modelSettings": [],
+  "createdAt": "2026-10-04T15:48:55.415Z",
+  "updatedAt": "2026-10-04T16:15:28.856Z",
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false
+}

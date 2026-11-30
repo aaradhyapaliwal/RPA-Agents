@@ -1,0 +1,10 @@
+{
+  "ProjectType": "WebApp",
+  "WebAppSettings": {
+    "AppId": "IDc4add136eb7e4d998d79a5fcbc15e12c",
+    "IsCoreProject": true
+  },
+  "Name": "Doctor Approval App",
+  "Description": null,
+  "MainFile": "Main.xaml"
+}

@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:uipath="http://uipath.org/schema/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" exporter="UiPath Studio Web (https://uipath.com)" exporterVersion="eafbede8">
+  <bpmn:process id="Process_1" name="Process">
+    <bpmn:extensionElements>
+      <uipath:variables version="v1">
+        <uipath:input id="vmYZktRzk" name="Name" type="string" elementId="Event_start" default="" />
+        <uipath:input id="vjRw9uyiL" name="Gender" type="string" elementId="Event_start" default="" />
+        <uipath:input id="v0Jhm2Nrn" name="Age" type="integer" elementId="Event_start" default="" />
+        <uipath:input id="vwdl7Vjaz" name="Symptoms" type="string" elementId="Event_start" default="" />
+        <uipath:input id="vVMLsLO7G" name="Symptoms_Duration" type="string" elementId="Event_start" default="" />
+        <uipath:input id="vaCTCXeYy" name="Email" type="string" elementId="Event_start" default="" />
+        <uipath:inputOutput id="name" name="Name" type="string" elementId="Event_start" />
+        <uipath:inputOutput id="gender" name="Gender" type="string" elementId="Event_start" />
+        <uipath:inputOutput id="age" name="Age" type="integer" elementId="Event_start" />
+        <uipath:inputOutput id="symptoms" name="Symptoms" type="string" elementId="Event_start" />
+        <uipath:inputOutput id="symptomsDuration" name="Symptoms_Duration" type="string" elementId="Event_start" />
+        <uipath:inputOutput id="email" name="Email" type="string" elementId="Event_start" />
+        <uipath:inputOutput id="error2" name="Error" type="jsonSchema" elementId="Activity_uo219H"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="severity" name="Severity" type="string" elementId="Activity_uo219H" />
+        <uipath:inputOutput id="action" name="Action" type="string" elementId="Activity_uo219H" />
+        <uipath:inputOutput id="error3" name="Error" type="jsonSchema" elementId="Activity_mybA7e"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="action2" name="Action" type="string" elementId="Activity_mybA7e" />
+        <uipath:inputOutput id="hitlTask" name="hitlTask" type="jsonSchema" elementId="Activity_mybA7e"><![CDATA[{"type":"object","displayName":"All Task Properties","properties":{"Id":{"type":"integer","description":"Task identifier"},"Key":{"type":"string","description":"Unique task identifier (UUID)"},"Title":{"type":"string","description":"Task title"},"Status":{"type":"string","description":"Task status: Unassigned, Pending, or Completed"},"Action":{"type":"string","description":"Action taken on the task"},"ActionLabel":{"type":"string","description":"Action display label"},"Priority":{"type":"string","description":"Task priority: Low, Medium, High, or Critical"},"Type":{"type":"string","description":"Task type (e.g. FormTask, AppTask, QuickFormTask)"},"Data":{"type":"object","description":"Task form field values"},"CompletedByUser":{"type":"object","description":"User who completed the task","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}},"AssignedToUser":{"type":"object","description":"User currently assigned to the task","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}},"AssignedToUserId":{"type":"integer","description":"ID of the assigned user"},"TaskAssignmentCriteria":{"type":"string","description":"Assignment criteria: SingleUser, Workload, AllUsers, RoundRobin, or Hierarchy"},"TaskAssignees":{"type":"array","description":"List of users assigned to the task","items":{"type":"object","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}}},"CompletionTime":{"type":"string","description":"Task completion timestamp"},"CreationTime":{"type":"string","description":"Task creation timestamp"},"LastModificationTime":{"type":"string","description":"Last modification timestamp"},"LastAssignedTime":{"type":"string","description":"Last assignment timestamp"},"OrganizationUnitId":{"type":"integer","description":"Folder/organization unit ID"},"OrganizationUnitFullyQualifiedName":{"type":"string","description":"Fully qualified folder name"},"ParentOperationId":{"type":"string","description":"Operation ID that created this task"},"CreatorJobKey":{"type":"string","description":"Key of the job that created this task (UUID)"},"ExternalTag":{"type":"string","description":"External system identifier"},"ProcessingTime":{"type":"integer","description":"Time spent in assigned state"},"WaitJobState":{"type":"string","description":"State of the waiting job"},"WaitJobKey":{"type":"string","description":"Key of the waiting job (UUID)"},"TaskSchemaKey":{"type":"string","description":"Schema key for QuickFormTask (UUID)"},"IsDeleted":{"type":"boolean"},"IsCurrentUserInAllUserAssignedGroup":{"type":"boolean"},"CreatorUserId":{"type":"integer","description":"ID of the user who created the task"},"LastModifierUserId":{"type":"integer","description":"ID of the last user to modify the task"},"DeleterUserId":{"type":"integer"},"DeletionTime":{"type":"string"},"Tags":{"type":"array","description":"Tags associated to the task","items":{"type":"object","properties":{"Name":{"type":"string"},"DisplayName":{"type":"string"},"Value":{"type":"string"},"DisplayValue":{"type":"string"}}}},"TaskDefinitionPropertiesId":{"type":"integer","description":"Task definition properties ID"},"AppTasksMetadata":{"type":"object","description":"App task metadata","properties":{"Id":{"type":"integer"},"AppId":{"type":"string","description":"Associated App ID"},"AppVersion":{"type":"integer","description":"Associated App version"},"AppProcessKey":{"type":"string","description":"App process key (UUID)"},"FolderKey":{"type":"string","description":"Folder key (UUID)"},"Runtime":{"type":"string","description":"Serverless or Unattended"},"AppType":{"type":"string","description":"Custom or Dynamic"},"CreationTime":{"type":"string"},"CreatorUserId":{"type":"integer"},"CreatorUserKey":{"type":"string","description":"Creator user key (UUID)"}}},"TaskSlaDetails":{"type":"array","description":"Task SLA details","items":{"type":"object","properties":{"ExpiryTime":{"type":"string","description":"SLA expiry timestamp"},"StartCriteria":{"type":"string","description":"TaskCreated, TaskAssigned, or TaskCompleted"},"EndCriteria":{"type":"string","description":"TaskCreated, TaskAssigned, or TaskCompleted"},"Status":{"type":"string","description":"OverdueLater, OverdueSoon, Overdue, or CompletedInTime"}}}},"TaskSource":{"type":"object","description":"Task source information","properties":{"SourceName":{"type":"string","description":"Agent, Workflow, Maestro, CaseManagement, or Default"},"SourceId":{"type":"string"},"JobId":{"type":"string"}}}},"$schema":"http://json-schema.org/draft-07/schema#"}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error4" name="Error" type="jsonSchema" elementId="Activity_9SJHm8"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="emailBody" name="Email_Body" type="string" elementId="Activity_9SJHm8" />
+        <uipath:inputOutput id="error" name="Error" type="jsonSchema" elementId="Activity_HHvYbc"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="patientInformation" name="patientInformation" type="jsonSchema" elementId="Activity_HHvYbc"><![CDATA[{"type":"object","description":"Patient identity and demographic information copied from the supplied inputs.","properties":{"name":{"type":"string","description":"Value from patientName; do not infer or modify it."},"age":{"type":"integer","description":"Value from patientAge in completed years; do not infer or modify it."},"gender":{"type":"string","description":"Value from patientGender; do not infer or modify it."},"email":{"type":"string","description":"Value from email; do not infer, modify, or use it to contact anyone."}},"$schema":"http://json-schema.org/draft-07/schema#"}]]></uipath:inputOutput>
+        <uipath:inputOutput id="reportedSymptoms" name="reportedSymptoms" type="string" elementId="Activity_HHvYbc" />
+        <uipath:inputOutput id="symptomDuration" name="symptomDuration" type="string" elementId="Activity_HHvYbc" />
+        <uipath:inputOutput id="generalObservations" name="generalObservations" type="string" elementId="Activity_HHvYbc" />
+        <uipath:inputOutput id="error5" name="Error" type="jsonSchema" elementId="Activity_9E0P2T"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error6" name="Error" type="jsonSchema" elementId="Activity_VjTvwk"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="emailBody2" name="Email_Body" type="string" elementId="Activity_VjTvwk" />
+        <uipath:inputOutput id="error7" name="Error" type="jsonSchema" elementId="Activity_8s6pSz"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+      </uipath:variables>
+      <uipath:bindings version="v1">
+        <uipath:binding id="bWuFZIzf9" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="Query Assistance Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="bbacFRB20" name="name" type="string" default="Query Assistance Agent" resource="process" resourceSubType="Agent" resourceKey="Query Assistance Agent" propertyAttribute="name" />
+        <uipath:binding id="b354CAQyV" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="Severity Analysis Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="btkHpNY1G" name="name" type="string" default="Severity Analysis Agent" resource="process" resourceSubType="Agent" resourceKey="Severity Analysis Agent" propertyAttribute="name" />
+        <uipath:binding id="bEUIwFC7E" name="folderPath" type="string" resource="app" resourceKey="Doctor Approval App" propertyAttribute="folderPath" />
+        <uipath:binding id="bCD571DuN" name="name" type="string" default="Doctor Approval App" resource="app" resourceKey="Doctor Approval App" propertyAttribute="name" />
+        <uipath:binding id="bGtsRAkkh" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="Email Generation Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="bD4rDlMEd" name="name" type="string" default="Email Generation Agent" resource="process" resourceSubType="Agent" resourceKey="Email Generation Agent" propertyAttribute="name" />
+        <uipath:binding id="bhuOeD1iV" name="folderPath" type="string" resource="process" resourceKey="Send Email" propertyAttribute="folderPath" />
+        <uipath:binding id="bWB3l2lUV" name="name" type="string" default="Send Email" resource="process" resourceKey="Send Email" propertyAttribute="name" />
+        <uipath:binding id="b4DuPdK5H" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="Email Generation Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="blhG4ldcy" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="Reject Email Generation Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="biov0VBrh" name="name" type="string" default="Reject Email Generation Agent" resource="process" resourceSubType="Agent" resourceKey="Reject Email Generation Agent" propertyAttribute="name" />
+        <uipath:binding id="bW6VWX3Yf" name="folderPath" type="string" resource="process" resourceKey="Send Email 2" propertyAttribute="folderPath" />
+        <uipath:binding id="bx7c9YfJl" name="name" type="string" default="Send Email 2" resource="process" resourceKey="Send Email 2" propertyAttribute="name" />
+      </uipath:bindings>
+      <uipath:migrationVersion version="21" />
+      <uipath:intsvcActivityConfig version="v2" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Event_start" name="Start event">
+      <bpmn:extensionElements>
+        <uipath:entryPointId value="095e87a4-15da-4952-aec6-79df85317b73" />
+        <uipath:mapping version="v1">
+          <uipath:type value="BPMN.Variables" version="v1" />
+          <uipath:output name="Name" type="string" source="=vars.vmYZktRzk" var="name" />
+          <uipath:output name="Gender" type="string" source="=vars.vjRw9uyiL" var="gender" />
+          <uipath:output name="Age" type="integer" source="=vars.v0Jhm2Nrn" var="age" />
+          <uipath:output name="Symptoms" type="string" source="=vars.vwdl7Vjaz" var="symptoms" />
+          <uipath:output name="Symptoms_Duration" type="string" source="=vars.vVMLsLO7G" var="symptomsDuration" />
+          <uipath:output name="Email" type="string" source="=vars.vaCTCXeYy" var="email" />
+        </uipath:mapping>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>edge_8t6Gso</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Activity_HHvYbc" name="Query Assistance Agent">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bbacFRB20" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bWuFZIzf9" />
+            <uipath:input name="_label" type="string" value="Query Assistance Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"patientName":{"type":"string"},"patientAge":{"type":"integer"},"patientGender":{"type":"string"},"symptoms":{"type":"string"},"symptomDuration":{"type":"string"},"email":{"type":"string"}},"required":["patientName","patientAge","patientGender","symptoms","symptomDuration","email"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"patientName":"=js:vars.name","patientAge":"=js:vars.age","patientGender":"=js:vars.gender","symptoms":"=js:vars.symptoms","symptomDuration":"=js:vars.symptomsDuration","email":"=js:vars.email"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error" />
+          <uipath:output name="patientInformation" type="jsonSchema" source="=patientInformation" var="patientInformation" />
+          <uipath:output name="reportedSymptoms" type="string" description="Concise list of symptoms explicitly reported in symptoms. Do not add, diagnose, or reinterpret symptoms." source="=reportedSymptoms" var="reportedSymptoms" />
+          <uipath:output name="symptomDuration" type="string" description="Value from symptomDuration, preserving the reported units and wording when possible." source="=symptomDuration" var="symptomDuration" />
+          <uipath:output name="generalObservations" type="string" description="Neutral, non-diagnostic summary grounded only in the supplied inputs, including relevant limitations or missing clinical context. Do not provide treatment or triage advice." source="=generalObservations" var="generalObservations" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_8t6Gso</bpmn:incoming>
+      <bpmn:outgoing>edge_qJ6puv</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_uo219H" name="Severity Analysis Agent">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.btkHpNY1G" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b354CAQyV" />
+            <uipath:input name="_label" type="string" value="Severity Analysis Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"Gender":{"type":"string"},"Symptoms":{"type":"string"},"Symptoms_Duration":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"Gender":"=js:vars.gender","Symptoms":"=js:vars.reportedSymptoms","Symptoms_Duration":"=js:vars.symptomDuration"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error2" />
+          <uipath:output name="Severity" type="string" source="=Severity" var="severity" />
+          <uipath:output name="Action" type="string" source="=Action" var="action" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_qJ6puv</bpmn:incoming>
+      <bpmn:outgoing>edge_IAgjvr</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_9SJHm8" name="Email Generation Agent">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bD4rDlMEd" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bGtsRAkkh" />
+            <uipath:input name="_label" type="string" value="Email Generation Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"Name":{"type":"string"},"Age":{"type":"integer"},"Gender":{"type":"string"},"Symptoms":{"type":"string"},"Symptoms_Duration":{"type":"string"},"Severity":{"type":"string"},"Action":{"type":"string"}},"required":["Name","Age","Gender","Symptoms","Symptoms_Duration","Severity","Action"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"Name":"=js:vars.name","Age":"=js:vars.age","Gender":"=js:vars.gender","Symptoms":"=js:vars.reportedSymptoms","Symptoms_Duration":"=js:vars.symptomDuration","Severity":"=js:vars.severity","Action":"=js:vars.action2"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error4" />
+          <uipath:output name="Email_Body" type="string" description="One plain-text email body containing the seven supplied patient details on separate labeled lines, the Recommended Action exactly as supplied, and exactly the closing lines &#39;Best regards,&#39; and &#39;Patient Assistance System.&#39;." source="=Email_Body" var="emailBody" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_bQ5Tqv</bpmn:incoming>
+      <bpmn:outgoing>edge_jas5gu</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Activity_mybA7e" name="Doctor Approval ">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">action</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Actions.HITL" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bCD571DuN" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bEUIwFC7E" />
+            <uipath:input name="_label" type="string" value="Doctor Approval App" />
+            <uipath:input name="taskTitle" type="string" value="Action App" required="true" />
+            <uipath:input name="assignmentCriteria" type="string" value="SingleUser" />
+            <uipath:input name="recipient" type="json" />
+            <uipath:input name="customAssignees" type="string" />
+            <uipath:input name="priority" type="string" value="Medium" />
+            <uipath:input name="labels" type="string" />
+            <uipath:input name="actionCatalogName" type="string" />
+            <uipath:input name="enableActionableNotifications" type="boolean" value="false" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"PatientName":{"type":"string"},"Age":{"type":"number"},"Gender":{"type":"string"},"Symptoms":{"type":"string"},"SymptomsDuration":{"type":"string"},"Severity":{"type":"string"}},"required":["PatientName","Age","Gender","Symptoms","SymptomsDuration","Severity"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="HitlTaskArguments" type="json" target="bodyField"><![CDATA[{"PatientName":"=js:vars.name","Age":"=js:vars.age","Gender":"=js:vars.gender","Symptoms":"=js:vars.reportedSymptoms","SymptomsDuration":"=js:vars.symptomDuration","Severity":"=js:vars.severity"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error3" />
+          <uipath:output name="Action" type="string" source="=Action" var="action2" options="[{&#34;value&#34;:&#34;Approve&#34;,&#34;label&#34;:&#34;Approve&#34;},{&#34;value&#34;:&#34;Reject&#34;,&#34;label&#34;:&#34;Reject&#34;}]" />
+          <uipath:output name="hitlTask" type="jsonSchema" source="=hitlTask" var="hitlTask" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_IAgjvr</bpmn:incoming>
+      <bpmn:outgoing>edge_bQ5Tqv</bpmn:outgoing>
+      <bpmn:outgoing>edge_Activity_mybA7e-Activity_VjTvwk7H16GT</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Event_QLWgQx">
+      <bpmn:incoming>edge_tRfJqM</bpmn:incoming>
+      <bpmn:incoming>edge_NU39bb</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_9E0P2T" name="Send Email">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">rpa</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bWB3l2lUV" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bhuOeD1iV" />
+            <uipath:input name="_label" type="string" value="Send Email" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"Email":{"type":"string"},"EmailBody":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"Email":"=js:vars.email","EmailBody":"=js:vars.emailBody"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error5" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_jas5gu</bpmn:incoming>
+      <bpmn:outgoing>edge_tRfJqM</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_VjTvwk" name="Reject Email Generation Agent">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.biov0VBrh" />
+            <uipath:input name="folderPath" type="string" value="=bindings.blhG4ldcy" />
+            <uipath:input name="_label" type="string" value="Reject Email Generation Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"},"gender":{"type":"string"},"symptoms":{"type":"string"},"symptomsDuration":{"type":"string"},"severity":{"type":"string"},"action":{"type":"string"}},"required":["name","age","gender","symptoms","symptomsDuration","severity","action"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"name":"=js:vars.name","age":"=js:vars.age","gender":"=js:vars.gender","symptoms":"=js:vars.reportedSymptoms","symptomsDuration":"=js:vars.symptomDuration","severity":"=js:vars.severity","action":"=js:vars.action"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error6" />
+          <uipath:output name="Email_Body" type="string" source="=Email_Body" var="emailBody2" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_mybA7e-Activity_VjTvwk7H16GT</bpmn:incoming>
+      <bpmn:outgoing>edge_yBphrY</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_8s6pSz" name="Send Email 2">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">rpa</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bx7c9YfJl" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bW6VWX3Yf" />
+            <uipath:input name="_label" type="string" value="Send Email 2" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"Email":{"type":"string"},"Email_body":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"Email":"=js:vars.email","Email_body":"=js:vars.emailBody2"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error7" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_yBphrY</bpmn:incoming>
+      <bpmn:outgoing>edge_NU39bb</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="edge_8t6Gso" sourceRef="Event_start" targetRef="Activity_HHvYbc" />
+    <bpmn:sequenceFlow id="edge_qJ6puv" sourceRef="Activity_HHvYbc" targetRef="Activity_uo219H" />
+    <bpmn:sequenceFlow id="edge_IAgjvr" sourceRef="Activity_uo219H" targetRef="Activity_mybA7e" />
+    <bpmn:sequenceFlow id="edge_tRfJqM" sourceRef="Activity_9E0P2T" targetRef="Event_QLWgQx" />
+    <bpmn:sequenceFlow id="edge_NU39bb" sourceRef="Activity_8s6pSz" targetRef="Event_QLWgQx" />
+    <bpmn:sequenceFlow id="edge_jas5gu" sourceRef="Activity_9SJHm8" targetRef="Activity_9E0P2T" />
+    <bpmn:sequenceFlow id="edge_bQ5Tqv" name="Approve" sourceRef="Activity_mybA7e" targetRef="Activity_9SJHm8">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.action2 == "Approve"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Activity_mybA7e-Activity_VjTvwk7H16GT" name="Reject " sourceRef="Activity_mybA7e" targetRef="Activity_VjTvwk">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.action2 == "Reject"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_yBphrY" sourceRef="Activity_VjTvwk" targetRef="Activity_8s6pSz" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="S_Event_start" bpmnElement="Event_start">
+        <dc:Bounds x="254" y="206" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="254" y="247" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_8t6Gso" bpmnElement="edge_8t6Gso">
+        <di:waypoint x="290" y="224" />
+        <di:waypoint x="382" y="224" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_HHvYbc" bpmnElement="Activity_HHvYbc">
+        <dc:Bounds x="382" y="184" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="382" y="269" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_qJ6puv" bpmnElement="edge_qJ6puv">
+        <di:waypoint x="482" y="224" />
+        <di:waypoint x="590" y="224" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_uo219H" bpmnElement="Activity_uo219H">
+        <dc:Bounds x="590" y="184" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="590" y="269" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_IAgjvr" bpmnElement="edge_IAgjvr">
+        <di:waypoint x="690" y="224" />
+        <di:waypoint x="782" y="224" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_tRfJqM" bpmnElement="edge_tRfJqM">
+        <di:waypoint x="1266" y="112" />
+        <di:waypoint x="1312" y="112" />
+        <di:waypoint x="1312" y="224" />
+        <di:waypoint x="1358" y="224" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_9SJHm8" bpmnElement="Activity_9SJHm8">
+        <dc:Bounds x="974" y="72" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="974" y="157" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_mybA7e" bpmnElement="Activity_mybA7e">
+        <dc:Bounds x="782" y="184" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="782" y="269" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_NU39bb" bpmnElement="edge_NU39bb">
+        <di:waypoint x="1266" y="336" />
+        <di:waypoint x="1312" y="336" />
+        <di:waypoint x="1312" y="224" />
+        <di:waypoint x="1358" y="224" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Event_QLWgQx" bpmnElement="Event_QLWgQx">
+        <dc:Bounds x="1358" y="206" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1358" y="247" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_jas5gu" bpmnElement="edge_jas5gu">
+        <di:waypoint x="1074" y="112" />
+        <di:waypoint x="1166" y="112" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_9E0P2T" bpmnElement="Activity_9E0P2T">
+        <dc:Bounds x="1166" y="72" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1166" y="157" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_bQ5Tqv" bpmnElement="edge_bQ5Tqv">
+        <di:waypoint x="882" y="224" />
+        <di:waypoint x="928" y="224" />
+        <di:waypoint x="928" y="112" />
+        <di:waypoint x="974" y="112" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_mybA7e-Activity_VjTvwk7H16GT" bpmnElement="edge_Activity_mybA7e-Activity_VjTvwk7H16GT">
+        <di:waypoint x="882" y="224" />
+        <di:waypoint x="928" y="224" />
+        <di:waypoint x="928" y="336" />
+        <di:waypoint x="974" y="336" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_VjTvwk" bpmnElement="Activity_VjTvwk">
+        <dc:Bounds x="974" y="296" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="974" y="381" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_yBphrY" bpmnElement="edge_yBphrY">
+        <di:waypoint x="1074" y="336" />
+        <di:waypoint x="1166" y="336" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_8s6pSz" bpmnElement="Activity_8s6pSz">
+        <dc:Bounds x="1166" y="296" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1166" y="381" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Query Assistance Agent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "6dde4595-bb43-420c-b9b0-56290e2c9930",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Query Assistance Agent",
+      "description": null
+    },
+    "locks": [],
+    "key": "7afb7cc2-c7ac-4996-addf-68be914802c3"
+  }
+}

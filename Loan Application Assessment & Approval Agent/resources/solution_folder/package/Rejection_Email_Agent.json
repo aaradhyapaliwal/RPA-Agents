@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Rejection Email Agent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "666f4f57-cdf3-4c26-a118-1084dd091b35",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Rejection Email Agent",
+      "description": null
+    },
+    "locks": [],
+    "key": "3258718c-50c0-4657-9920-8cf1d9e646f5"
+  }
+}

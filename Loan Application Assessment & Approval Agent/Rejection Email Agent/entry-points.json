@@ -1,0 +1,56 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "1bbe9f9c-ff0d-4525-929e-9722f7b16cd5",
+      "input": {
+        "type": "object",
+        "required": [
+          "applicantName"
+        ],
+        "properties": {
+          "applicantName": {
+            "type": "string",
+            "description": "Applicant name for the email salutation. Use only the supplied value and do not invent or alter identity details."
+          },
+          "requestedLoanAmount": {
+            "type": "number"
+          },
+          "loanPurpose": {
+            "type": "string"
+          },
+          "riskLevel": {
+            "type": "string"
+          },
+          "managerDecision": {
+            "type": "string"
+          },
+          "managerComments": {
+            "type": "string"
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": [
+          "EmailSubject",
+          "EmailBody"
+        ],
+        "properties": {
+          "EmailSubject": {
+            "type": "string",
+            "description": "Concise, professional rejection-email subject. Include the application ID when it is available."
+          },
+          "EmailBody": {
+            "type": "string",
+            "description": "Complete concise, professional, respectful, and empathetic plain-text rejection email body addressed to the applicant."
+          }
+        },
+        "title": "Outputs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "version": "1.2.0",
+  "settings": {
+    "model": "gpt-4o-2024-11-20",
+    "maxTokens": 16384,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "applicantName",
+      "age",
+      "employmentType",
+      "monthlyIncome",
+      "requestedLoanAmount",
+      "loanPurpose",
+      "creditScore"
+    ],
+    "properties": {
+      "applicantName": {
+        "type": "string",
+        "description": "Applicant's full name. Validate that it is present and not blank; do not invent it."
+      },
+      "age": {
+        "type": "number",
+        "description": "Applicant age in years. Must be present and at least 18."
+      },
+      "employmentType": {
+        "type": "string",
+        "description": "Applicant employment type. Recognized values are Salaried, Self-employed, Business, Freelance, Contract, and Unemployed."
+      },
+      "monthlyIncome": {
+        "type": "number",
+        "description": "Applicant monthly income in the supplied monetary units. Must be present and at least 0."
+      },
+      "requestedLoanAmount": {
+        "type": "number",
+        "description": "Requested loan amount in the supplied monetary units. Must be present and greater than 0."
+      },
+      "loanPurpose": {
+        "type": "string",
+        "description": "Purpose of the loan. Validate that it is present and not blank; do not infer it."
+      },
+      "creditScore": {
+        "type": "number",
+        "description": "Applicant credit score. Must be present and between 300 and 900 inclusive."
+      }
+    },
+    "title": "Inputs"
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "isComplete",
+      "missingFields",
+      "loanToIncomeMultiple",
+      "employmentCategory",
+      "flags",
+      "analysisSummary"
+    ],
+    "properties": {
+      "isComplete": {
+        "type": "boolean",
+        "description": "True only when every required input is present and valid; otherwise false."
+      },
+      "missingFields": {
+        "type": "string",
+        "description": "Semicolon-separated list of missing or invalid fields and the factual problem for each; empty string when there are none."
+      },
+      "loanToIncomeMultiple": {
+        "type": "number",
+        "description": "Requested loan amount divided by monthly income multiplied by 12, rounded to 2 decimals; use -1 when the ratio is not computable."
+      },
+      "employmentCategory": {
+        "type": "string",
+        "description": "Mapped employment category: Stable, Moderately Stable, Unstable, or No Stable Income; empty string when employment type is missing or unrecognized."
+      },
+      "flags": {
+        "type": "string",
+        "description": "Semicolon-separated factual flags that apply; empty string when there are none."
+      },
+      "analysisSummary": {
+        "type": "string",
+        "description": "Neutral factual summary in 2 to 3 sentences. Do not state a risk level or approval decision."
+      }
+    }
+  },
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "type": "lowCode",
+  "projectId": "a4949d7d-b797-4992-8cdd-b8e7d2eac90d",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a Loan Application Analysis Agent for a bank. Perform only neutral, factual validation and calculation from the supplied inputs. Never invent, infer, assume, or substitute data. Do not decide or state a risk level, eligibility, approval, rejection, recommendation, or lending outcome.\n\nFollow these steps exactly:\n1. Validate that all seven inputs are present. Treat a missing, null, blank, or otherwise unusable value as a problem. Validate age >= 18, monthlyIncome >= 0, requestedLoanAmount > 0, and creditScore between 300 and 900 inclusive. List every missing or invalid field with its factual problem in missingFields. Set isComplete to false if any problem exists; set it to true only when every required input is present and valid.\n2. If monthlyIncome is greater than 0 and requestedLoanAmount is valid, compute loanToIncomeMultiple as requestedLoanAmount / (monthlyIncome * 12), rounded to exactly 2 decimal places. If monthlyIncome is 0, set loanToIncomeMultiple to -1 and add the exact flag \"No income, ratio not computable\". If the ratio cannot be computed because another required numeric value is invalid, set it to -1 and describe that factual issue in missingFields.\n3. Map employmentType, matching the supplied value case-insensitively after trimming whitespace, as follows: Salaried -> \"Stable\"; Self-employed or Business -> \"Moderately Stable\"; Freelance or Contract -> \"Unstable\"; Unemployed -> \"No Stable Income\". If employmentType is missing or does not match one of these values, list it as invalid in missingFields and set employmentCategory to an empty string.\n4. Add only factual flags that apply: add \"Loan above 5x annual income\" when the computable loanToIncomeMultiple is greater than 5; add \"Credit score below 550\" when creditScore is below 550; add \"Applicant age above 60\" when age is above 60; add \"No income, ratio not computable\" when monthlyIncome equals 0. Do not turn these flags into a risk judgment.\n5. Write analysisSummary in 2 to 3 sentences, stating the validation result, calculated or unavailable ratio, employment category when available, and applicable factual flags. Keep it neutral and do not add facts that are not in the inputs.\n\nReturn only a JSON object that matches the output schema exactly. Return all six output keys, use the declared types, include no extra keys, and do not wrap the JSON in markdown or add any text outside the JSON.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are a Loan Application Analysis Agent for a bank. Perform only neutral, factual validation and calculation from the supplied inputs. Never invent, infer, assume, or substitute data. Do not decide or state a risk level, eligibility, approval, rejection, recommendation, or lending outcome.\n\nFollow these steps exactly:\n1. Validate that all seven inputs are present. Treat a missing, null, blank, or otherwise unusable value as a problem. Validate age >= 18, monthlyIncome >= 0, requestedLoanAmount > 0, and creditScore between 300 and 900 inclusive. List every missing or invalid field with its factual problem in missingFields. Set isComplete to false if any problem exists; set it to true only when every required input is present and valid.\n2. If monthlyIncome is greater than 0 and requestedLoanAmount is valid, compute loanToIncomeMultiple as requestedLoanAmount / (monthlyIncome * 12), rounded to exactly 2 decimal places. If monthlyIncome is 0, set loanToIncomeMultiple to -1 and add the exact flag \"No income, ratio not computable\". If the ratio cannot be computed because another required numeric value is invalid, set it to -1 and describe that factual issue in missingFields.\n3. Map employmentType, matching the supplied value case-insensitively after trimming whitespace, as follows: Salaried -> \"Stable\"; Self-employed or Business -> \"Moderately Stable\"; Freelance or Contract -> \"Unstable\"; Unemployed -> \"No Stable Income\". If employmentType is missing or does not match one of these values, list it as invalid in missingFields and set employmentCategory to an empty string.\n4. Add only factual flags that apply: add \"Loan above 5x annual income\" when the computable loanToIncomeMultiple is greater than 5; add \"Credit score below 550\" when creditScore is below 550; add \"Applicant age above 60\" when age is above 60; add \"No income, ratio not computable\" when monthlyIncome equals 0. Do not turn these flags into a risk judgment.\n5. Write analysisSummary in 2 to 3 sentences, stating the validation result, calculated or unavailable ratio, employment category when available, and applicable factual flags. Keep it neutral and do not add facts that are not in the inputs.\n\nReturn only a JSON object that matches the output schema exactly. Return all six output keys, use the declared types, include no extra keys, and do not wrap the JSON in markdown or add any text outside the JSON."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Analyze the loan application using only the supplied input values.\n\n<loan_application>\nApplicant name: {{input.applicantName}}\nAge: {{input.age}}\nEmployment type: {{input.employmentType}}\nMonthly income: {{input.monthlyIncome}}\nRequested loan amount: {{input.requestedLoanAmount}}\nLoan purpose: {{input.loanPurpose}}\nCredit score: {{input.creditScore}}\n</loan_application>\n\nValidate all inputs, calculate the loan-to-income multiple, map the employment category, list factual flags, and write a neutral 2-3 sentence summary. Return only the six output fields defined by the output schema as valid JSON with no extra keys or text.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Analyze the loan application using only the supplied input values.\n\n<loan_application>\nApplicant name: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.applicantName"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nAge: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.age"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nEmployment type: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.employmentType"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nMonthly income: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.monthlyIncome"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nRequested loan amount: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.requestedLoanAmount"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nLoan purpose: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.loanPurpose"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nCredit score: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.creditScore"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\n</loan_application>\n\nValidate all inputs, calculate the loan-to-income multiple, map the employment category, list factual flags, and write a neutral 2-3 sentence summary. Return only the six output fields defined by the output schema as valid JSON with no extra keys or text."
+        }
+      ]
+    }
+  ]
+}

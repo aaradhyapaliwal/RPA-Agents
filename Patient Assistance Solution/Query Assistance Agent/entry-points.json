@@ -1,0 +1,100 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "00fd6a7d-95d9-43d0-8ba9-f84221746ad4",
+      "input": {
+        "type": "object",
+        "required": [
+          "patientName",
+          "patientAge",
+          "patientGender",
+          "symptoms",
+          "symptomDuration",
+          "email"
+        ],
+        "properties": {
+          "patientName": {
+            "type": "string",
+            "description": "Patient's name, provided by the caller. Preserve the value without guessing or expanding it."
+          },
+          "patientAge": {
+            "type": "integer",
+            "description": "Patient's age in completed years, provided by the caller. Do not infer or alter it."
+          },
+          "patientGender": {
+            "type": "string",
+            "description": "Patient's reported gender, provided by the caller. Preserve the value without making assumptions."
+          },
+          "symptoms": {
+            "type": "string",
+            "description": "Patient-reported symptoms in free text. Analyze only the symptoms explicitly supplied."
+          },
+          "symptomDuration": {
+            "type": "string",
+            "description": "Patient-reported duration of the symptoms. Preserve the stated units and wording when possible."
+          },
+          "email": {
+            "type": "string",
+            "description": "Patient's email address, provided by the caller. Preserve it exactly and do not use it to contact anyone."
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": [
+          "patientInformation",
+          "reportedSymptoms",
+          "symptomDuration",
+          "generalObservations"
+        ],
+        "properties": {
+          "patientInformation": {
+            "type": "object",
+            "description": "Patient identity and demographic information copied from the supplied inputs.",
+            "required": [
+              "name",
+              "age",
+              "gender",
+              "email"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Value from patientName; do not infer or modify it."
+              },
+              "age": {
+                "type": "integer",
+                "description": "Value from patientAge in completed years; do not infer or modify it."
+              },
+              "gender": {
+                "type": "string",
+                "description": "Value from patientGender; do not infer or modify it."
+              },
+              "email": {
+                "type": "string",
+                "description": "Value from email; do not infer, modify, or use it to contact anyone."
+              }
+            }
+          },
+          "reportedSymptoms": {
+            "type": "string",
+            "description": "Concise list of symptoms explicitly reported in symptoms. Do not add, diagnose, or reinterpret symptoms."
+          },
+          "symptomDuration": {
+            "type": "string",
+            "description": "Value from symptomDuration, preserving the reported units and wording when possible."
+          },
+          "generalObservations": {
+            "type": "string",
+            "description": "Neutral, non-diagnostic summary grounded only in the supplied inputs, including relevant limitations or missing clinical context. Do not provide treatment or triage advice."
+          }
+        },
+        "title": "Outputs"
+      }
+    }
+  ]
+}
