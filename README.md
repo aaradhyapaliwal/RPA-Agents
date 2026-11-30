@@ -12,8 +12,6 @@ Each solution automates a distinct business process using **Agentic AI**, **Cont
 3. [Expense Approval Bot](#3-expense-approval-bot)
 4. [How to Run the Solutions](#how-to-run-the-solutions)
 5. [Technology Stack](#technology-stack)
-6. [Screenshots](#screenshots)
-7. [Resume Highlights](#resume-highlights)
 
 ---
 
